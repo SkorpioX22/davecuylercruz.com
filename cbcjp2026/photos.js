@@ -165,13 +165,7 @@ window.ALBUM = {
           "full": "https://drive.google.com/uc?export=download&id=1LkDg1L7lBTK4OVVYhvHv-_SU0QNus_mq",
           "w": 640,
           "h": 960
-        }
-      ]
-    },
-    {
-      "id": "section-02",
-      "name": "Picnic and Fellowship",
-      "photos": [
+        },
         {
           "file": "_DSC3438.JPG",
           "thumb": "https://drive.google.com/thumbnail?id=1R2Nq_MfyHWRmtNB8riz9ABz1KNq1OpAJ&sz=w640",
@@ -179,7 +173,13 @@ window.ALBUM = {
           "full": "https://drive.google.com/uc?export=download&id=1R2Nq_MfyHWRmtNB8riz9ABz1KNq1OpAJ",
           "w": 640,
           "h": 427
-        },
+        }
+      ]
+    },
+    {
+      "id": "section-02",
+      "name": "Picnic and Fellowship",
+      "photos": [
         {
           "file": "_DSC3441.JPG",
           "thumb": "https://drive.google.com/thumbnail?id=1fQ5Ycu0OiSzdtM_f302E7Gstfr3dCE3-&sz=w640",
