@@ -4,7 +4,7 @@ window.ALBUM = {
   "segments": [
     {
       "id": "section-01",
-      "name": "Picnic moments 1",
+      "name": "Walk Around Bidadari Park",
       "photos": [
         {
           "file": "_DSC3359.JPG",
@@ -117,13 +117,7 @@ window.ALBUM = {
           "full": "https://drive.google.com/uc?export=download&id=1l4BrxQS9omhz3P1yxdDA-TGPtYV93xXf",
           "w": 640,
           "h": 960
-        }
-      ]
-    },
-    {
-      "id": "section-02",
-      "name": "Picnic moments 2",
-      "photos": [
+        },
         {
           "file": "_DSC3407.JPG",
           "thumb": "https://drive.google.com/thumbnail?id=13wict5zd-8t90_a3uFyubA_aP0KTiZ1K&sz=w640",
@@ -171,7 +165,13 @@ window.ALBUM = {
           "full": "https://drive.google.com/uc?export=download&id=1LkDg1L7lBTK4OVVYhvHv-_SU0QNus_mq",
           "w": 640,
           "h": 960
-        },
+        }
+      ]
+    },
+    {
+      "id": "section-02",
+      "name": "Picnic and Fellowship",
+      "photos": [
         {
           "file": "_DSC3438.JPG",
           "thumb": "https://drive.google.com/thumbnail?id=1R2Nq_MfyHWRmtNB8riz9ABz1KNq1OpAJ&sz=w640",
@@ -235,13 +235,7 @@ window.ALBUM = {
           "full": "https://drive.google.com/uc?export=download&id=13xDxO1hV983yf2xZ778dFC9Miv-SjpsE",
           "w": 640,
           "h": 427
-        }
-      ]
-    },
-    {
-      "id": "section-03",
-      "name": "Picnic moments 3",
-      "photos": [
+        },
         {
           "file": "_DSC3452.JPG",
           "thumb": "https://drive.google.com/thumbnail?id=1DNykjrJOof1kVpbzwcR4cCxxQYhphWFE&sz=w640",
