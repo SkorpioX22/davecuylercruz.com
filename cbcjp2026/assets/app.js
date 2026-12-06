@@ -122,16 +122,16 @@
   /* hand-drawn doodle variants for section heads */
   var DOODLES = [
     /* sprig */
-    '<g stroke="#548C55" stroke-width="3.5" fill="#548C55" stroke-linecap="round" filter="url(#rough2)">' +
+    '<g stroke="#267F74" stroke-width="3.5" fill="#267F74" stroke-linecap="round" filter="url(#rough2)">' +
       '<path d="M4 26 Q22 22 40 6" fill="none"/>' +
       '<path d="M14 24 q2 -9 11 -9 q-1 10 -11 9 z" stroke-width="2"/>' +
       '<path d="M26 17 q3 -9 12 -8 q-2 10 -12 8 z" stroke-width="2"/></g>',
     /* sparkle */
-    '<g stroke="#F5BD38" stroke-width="4.5" stroke-linecap="round" filter="url(#rough2)">' +
+    '<g stroke="#FFD36A" stroke-width="4.5" stroke-linecap="round" filter="url(#rough2)">' +
       '<path d="M22 4 V28"/><path d="M8 16 H36"/><path d="M34 6 L36 8" stroke-width="3.5"/>' +
       '<path d="M8 26 L10 24" stroke-width="3.5"/></g>',
     /* waves */
-    '<g stroke="#55B9D8" stroke-width="4.5" fill="none" stroke-linecap="round" filter="url(#rough2)">' +
+    '<g stroke="#308CA3" stroke-width="4.5" fill="none" stroke-linecap="round" filter="url(#rough2)">' +
       '<path d="M3 12 q7 -8 14 0 q7 8 14 0 q6 -7 12 0"/>' +
       '<path d="M6 24 q7 -8 14 0 q7 8 14 0" opacity=".7"/></g>'
   ];

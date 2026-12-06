@@ -1,27 +1,22 @@
-/* ============================================================
-   SHC 2026 — illustrated storybook album
-   Parchment paper · crayon accents · Greek-myth warmth
-   paper #F4EBDD · ivory #FFF9ED · gold #F5BD38 · sky #55B9D8
-   terracotta #D96B3B · green #548C55 · brown #51402F
-   Display: Impact · Body: warm sans · dark brown ink
-   ============================================================ */
+/* CBC Joint Picnic: lake blue, sunflower yellow and friendly slab-serif type. */
+@import url('https://fonts.googleapis.com/css2?family=Bree+Serif&family=Nunito+Sans:wght@400;600;700;800&display=swap');
 
 :root{
-  --paper:#F4EBDD;
-  --ivory:#FFF9ED;
-  --gold:#DAB65D;
-  --sky:#799A8B;
-  --terra:#A52B35;
-  --green:#28604A;
-  --brown:#51402F;
-  --brown-2:#6E5A44;
-  --soft:#94806A;
-  --line:#D8C7AC;
-  --line-strong:#B9A484;
+  --paper:#E4F3F5;
+  --ivory:#F7FCFC;
+  --gold:#FFD36A;
+  --sky:#308CA3;
+  --terra:#245E9B;
+  --green:#267F74;
+  --brown:#153A53;
+  --brown-2:#355B70;
+  --soft:#496B7C;
+  --line:#B5D6DE;
+  --line-strong:#7AABB9;
   --nav-h:46px;
   --gut:2vw;
-  --disp:Impact,Haettenschweiler,"Arial Narrow Bold","Franklin Gothic Heavy","Franklin Gothic Bold",sans-serif;
-  --body:"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --disp:"Bree Serif",Georgia,serif;
+  --body:"Nunito Sans","Segoe UI",sans-serif;
   --ease:cubic-bezier(.16,1,.3,1);
   --wobble:255px 15px 225px 15px/15px 225px 15px 255px; /* hand-drawn corners */
 }
@@ -157,13 +152,13 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
   background:var(--ivory);
   padding:10px 10px 8px;
   border:2px solid var(--brown);
-  box-shadow:6px 8px 0 rgba(81,64,47,.18);
+  box-shadow:6px 8px 0 rgba(21,58,83,.18);
   transform:rotate(-1.4deg);
 }
 .hero-fig::before,.hero-fig::after{
   content:"";position:absolute;top:-14px;width:74px;height:26px;
-  background:rgba(245,189,56,.65);
-  border:1px solid rgba(81,64,47,.25);
+  background:rgba(255,211,106,.65);
+  border:1px solid rgba(21,58,83,.25);
 }
 .hero-fig::before{left:-18px;transform:rotate(-24deg)}
 .hero-fig::after{right:-18px;transform:rotate(20deg)}
@@ -315,7 +310,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
   background:var(--ivory);
   cursor:zoom-in;
   border:2px solid var(--brown);
-  box-shadow:4px 5px 0 rgba(81,64,47,.14);
+  box-shadow:4px 5px 0 rgba(21,58,83,.14);
 }
 .tile img{
   width:100%;height:100%;object-fit:cover;
@@ -331,7 +326,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
   position:absolute;left:0;bottom:0;right:0;
   padding:.8rem .9rem;
   display:flex;justify-content:space-between;align-items:flex-end;gap:.5rem;
-  background:linear-gradient(to top,rgba(81,64,47,.92),rgba(81,64,47,0));
+  background:linear-gradient(to top,rgba(21,58,83,.92),rgba(21,58,83,0));
   opacity:0;transform:translateY(8px);
   transition:.35s var(--ease);
   pointer-events:none;
@@ -383,9 +378,9 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .interlude::before,.interlude::after{
   content:"";position:absolute;top:16px;z-index:3;
   width:96px;height:30px;
-  background:rgba(245,189,56,.72);
-  border:1px solid rgba(81,64,47,.3);
-  box-shadow:0 2px 4px rgba(81,64,47,.15);
+  background:rgba(255,211,106,.72);
+  border:1px solid rgba(21,58,83,.3);
+  box-shadow:0 2px 4px rgba(21,58,83,.15);
 }
 .interlude::before{left:6%;transform:rotate(-7deg)}
 .interlude::after{right:6%;transform:rotate(6deg)}
@@ -394,13 +389,13 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
   font-family:var(--disp);text-transform:uppercase;
   font-size:clamp(2rem,7vw,6.5rem);line-height:.85;
   color:var(--ivory);
-  text-shadow:3px 3px 0 rgba(81,64,47,.75);
+  text-shadow:3px 3px 0 rgba(21,58,83,.75);
   pointer-events:none;
   display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;
   opacity:0;transition:opacity .8s .35s ease;
 }
 .interlude.in .interlude-txt{opacity:1}
-.interlude-txt .il-no{color:var(--gold);font-size:.5em;text-shadow:2px 2px 0 rgba(81,64,47,.75)}
+.interlude-txt .il-no{color:var(--gold);font-size:.5em;text-shadow:2px 2px 0 rgba(21,58,83,.75)}
 
 /* ============ FOOTER ============ */
 .footer{
@@ -426,7 +421,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
   font-size:clamp(5rem,19vw,19rem);line-height:.78;
   letter-spacing:-.02em;
   color:transparent;
-  -webkit-text-stroke:1.5px rgba(81,64,47,.28);
+  -webkit-text-stroke:1.5px rgba(21,58,83,.28);
   white-space:nowrap;
   user-select:none;
   margin:1rem 0 2rem;
@@ -496,7 +491,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
   background:var(--ivory);
   padding:8px;
   border:2px solid var(--brown);
-  box-shadow:6px 8px 0 rgba(81,64,47,.18);
+  box-shadow:6px 8px 0 rgba(21,58,83,.18);
   opacity:0;
   transition:opacity .45s ease,transform .45s var(--ease);
   transform:scale(.985) rotate(-.4deg);
