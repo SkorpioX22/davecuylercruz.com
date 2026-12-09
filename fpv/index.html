@@ -1,526 +1,259 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>fpv — notnt</title>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon.png" type="image/png" />
-    <link rel="apple-touch-icon" href="/favicon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-
-      html,
-      body {
-        height: 100%;
-      }
-
-      body {
-        background: #000;
-        color: #fff;
-        font-family: "JetBrains Mono", monospace;
-        display: flex;
-        flex-direction: column;
-        min-height: 100vh;
-        padding: 2rem;
-      }
-
-      main {
-        flex: 1;
-        display: flex;
-        align-items: flex-start;
-        justify-content: center;
-        padding-top: 1rem;
-      }
-
-      .wrap {
-        max-width: 42rem;
-        width: 100%;
-      }
-
-      .hero {
-        text-align: center;
-      }
-
-      .head {
-        font-size: clamp(1.8rem, 5vw, 2.8rem);
-        font-weight: 700;
-        line-height: 1.2;
-      }
-
-      .head::after {
-        content: "";
-        display: inline-block;
-        width: 0.6em;
-        height: 1em;
-        margin-left: 0.15em;
-        vertical-align: text-bottom;
-        background: #fff;
-        animation: blink 1s steps(1) infinite;
-      }
-
-      @keyframes blink {
-        50% {
-          opacity: 0;
-        }
-      }
-
-      .motto {
-        margin-top: 0.75rem;
-        font-size: clamp(1rem, 2.6vw, 1.25rem);
-        color: rgba(255, 255, 255, 0.7);
-      }
-
-      .motto b {
-        color: #fff;
-        font-weight: 700;
-      }
-
-      .cta {
-        margin-top: 1.75rem;
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 1rem;
-      }
-
-      .btn {
-        display: inline-block;
-        padding: 0.65rem 1.6rem;
-        font-family: "JetBrains Mono", monospace;
-        font-size: 0.95rem;
-        text-decoration: none;
-        color: #fff;
-        border: 1px solid transparent;
-        border-radius: 6px;
-        background:
-          linear-gradient(#000, #000) padding-box,
-          var(--grad) border-box;
-        transition: color 0.25s ease, transform 0.25s ease;
-      }
-
-      .btn:hover {
-        background: var(--grad);
-        color: #000;
-        transform: scale(1.04);
-      }
-
-      .btn.instagram {
-        --grad: linear-gradient(135deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
-      }
-
-      .btn.youtube {
-        --grad: linear-gradient(135deg, #ff6b6b, #cc0000);
-      }
-
-      .section-title {
-        font-size: 0.7rem;
-        text-transform: uppercase;
-        letter-spacing: 0.15em;
-        color: rgba(255, 255, 255, 0.35);
-        margin: 2.75rem 0 0.75rem;
-      }
-
-      .gear {
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        border-radius: 8px;
-        overflow: hidden;
-      }
-
-      .gear a,
-      .rows a {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-        padding: 0.85rem 1.1rem;
-        color: #fff;
-        text-decoration: none;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        transition: background 0.2s ease;
-      }
-
-      .gear a:last-child,
-      .rows a:last-child {
-        border-bottom: none;
-      }
-
-      .gear a:hover {
-        background: rgba(255, 255, 255, 0.06);
-      }
-
-      .drone {
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        border-radius: 8px;
-        overflow: hidden;
-      }
-
-      .drone + .drone {
-        margin-top: 0.75rem;
-      }
-
-      .drone summary {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-        padding: 0.85rem 1.1rem;
-        cursor: pointer;
-        list-style: none;
-        transition: background 0.2s ease;
-      }
-
-      .drone summary::-webkit-details-marker {
-        display: none;
-      }
-
-      .drone summary:hover {
-        background: rgba(255, 255, 255, 0.06);
-      }
-
-      .drone summary:focus-visible {
-        outline: 1px solid rgba(255, 255, 255, 0.5);
-        outline-offset: -1px;
-      }
-
-      .chev {
-        color: rgba(255, 255, 255, 0.35);
-        font-size: 0.8rem;
-        transition: transform 0.2s ease;
-      }
-
-      .drone.open .chev {
-        transform: rotate(90deg);
-      }
-
-      .caret {
-        color: rgba(255, 255, 255, 0.35);
-        font-size: 0.8rem;
-        transition: transform 0.25s ease;
-      }
-
-      .drone.open .caret {
-        transform: rotate(-180deg);
-      }
-
-      .d-name {
-        font-size: 0.95rem;
-        font-weight: 500;
-      }
-
-      .d-meta {
-        margin-left: auto;
-        font-size: 0.7rem;
-        color: rgba(255, 255, 255, 0.35);
-      }
-
-      .rows {
-        border-top: 1px solid rgba(255, 255, 255, 0.08);
-      }
-
-      .g-name {
-        font-size: 0.95rem;
-        font-weight: 500;
-        white-space: nowrap;
-      }
-
-      .g-desc {
-        flex: 1;
-        font-size: 0.75rem;
-        color: rgba(255, 255, 255, 0.4);
-        text-align: right;
-      }
-
-      .tag {
-        font-size: 0.6rem;
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        border-radius: 20px;
-        padding: 0.1rem 0.5rem;
-        color: rgba(255, 255, 255, 0.35);
-        white-space: nowrap;
-      }
-
-      .g-arrow {
-        color: rgba(255, 255, 255, 0.35);
-        transition: color 0.2s ease, transform 0.2s ease;
-      }
-
-      .gear a:hover .g-arrow,
-      .rows a:hover .g-arrow {
-        color: #fff;
-        transform: translate(2px, -2px);
-      }
-
-      @media (max-width: 560px) {
-        .gear a,
-        .rows a {
-          flex-wrap: wrap;
-          row-gap: 0.25rem;
-        }
-        .g-desc {
-          flex-basis: 100%;
-          order: 3;
-          text-align: left;
-        }
-        .g-arrow {
-          margin-left: auto;
-        }
-      }
-
-      .disc {
-        margin-top: 2.25rem;
-        font-size: 0.72rem;
-        line-height: 1.7;
-        color: rgba(255, 255, 255, 0.4);
-        text-align: center;
-      }
-
-      .sub {
-        margin-top: 1.75rem;
-        font-size: clamp(0.8rem, 2.2vw, 1rem);
-        text-align: center;
-        color: rgba(255, 255, 255, 0.55);
-      }
-
-      .sub a {
-        color: #fff;
-        text-decoration: underline;
-        text-underline-offset: 3px;
-      }
-
-      .sub a:hover {
-        color: #888;
-      }
-
-      footer {
-        text-align: center;
-        font-size: 0.7rem;
-        color: rgba(255, 255, 255, 0.35);
-        padding-top: 1.5rem;
-      }
-
-      footer a {
-        color: rgba(255, 255, 255, 0.35);
-        text-decoration: none;
-      }
-
-      footer a:hover {
-        color: #fff;
-      }
-
-      .topnav {
-        text-align: center;
-        font-size: 0.75rem;
-        color: rgba(255, 255, 255, 0.35);
-        padding-bottom: 1.25rem;
-      }
-      .topnav a {
-        color: rgba(255, 255, 255, 0.55);
-        text-decoration: none;
-        margin: 0 0.6rem;
-      }
-      .topnav a:hover {
-        color: #fff;
-      }
-      .topnav a.active {
-        color: #fff;
-      }
-    </style>
-  </head>
-  <body>
-    <nav class="topnav">
-      <a href="../">home</a><a href="../type/">type</a><a href="../old/">old</a><a href="./" class="active">fpv</a>
-    </nav>
-
-    <main>
-      <div class="wrap">
-        <div class="hero">
-          <p class="head">nova.fpv</p>
-          <p class="motto">I'll never stop ripping. <b>Neither should you.</b></p>
-
-          <div class="cta">
-            <a class="btn instagram" href="https://www.instagram.com/nova.fpvee/" target="_blank" rel="noopener">@nova.fpvee</a>
-            <a class="btn youtube" href="https://www.youtube.com/@nova_FPV" target="_blank" rel="noopener">@nova_FPV</a>
-          </div>
-        </div>
-
-        <p class="section-title">my drones</p>
-        <details class="drone">
-          <summary>
-            <span class="chev">&#9656;</span>
-            <span class="d-name">air65 ii racing</span>
-            <span class="d-meta">bnf &middot; 5 parts</span>
-            <span class="caret">&#9662;</span>
-          </summary>
-          <div class="rows">
-            <a href="https://betafpv.com/products/air65-ii-brushless-whoop-quadcopter?variant=43035791229062&sca_ref=10599564.SNgOWgnY2Y&utm_source=socialmedia&utm_medium=socialmedia&utm_campaign=affiliate-dave-cuyler-cruz" target="_blank" rel="noopener">
-              <span class="g-name">all in one bnf</span>
-              <span class="g-desc">betafpv &middot; air65 ii brushless whoop</span>
-              <span class="tag">affiliate</span>
-              <span class="g-arrow">&#8599;</span>
-            </a>
-            <a href="https://betafpv.com/products/air65-ii-brushless-whoop-frame?variant=42083839017094&sca_ref=10599564.SNgOWgnY2Y&utm_source=socialmedia&utm_medium=socialmedia&utm_campaign=affiliate-dave-cuyler-cruz" target="_blank" rel="noopener">
-              <span class="g-name">frame</span>
-              <span class="g-desc">betafpv &middot; air65 ii brushless whoop frame</span>
-              <span class="tag">affiliate</span>
-              <span class="g-arrow">&#8599;</span>
-            </a>
-            <a href="https://betafpv.com/collections/0702-motors/products/0702-brushless-motors-2026?variant=43034588610694&sca_ref=10599564.SNgOWgnY2Y&utm_source=socialmedia&utm_medium=socialmedia&utm_campaign=affiliate-dave-cuyler-cruz" target="_blank" rel="noopener">
-              <span class="g-name">motors</span>
-              <span class="g-desc">betafpv &middot; 0702 brushless motors (2026)</span>
-              <span class="tag">affiliate</span>
-              <span class="g-arrow">&#8599;</span>
-            </a>
-            <a href="https://betafpv.com/products/matrix-1s-5in1-ii-brushless-flight-controller?_pos=2&_sid=272d3f887&_ss=r&sca_ref=10599564.SNgOWgnY2Y&utm_source=socialmedia&utm_medium=socialmedia&utm_campaign=affiliate-dave-cuyler-cruz" target="_blank" rel="noopener">
-              <span class="g-name">aio</span>
-              <span class="g-desc">betafpv &middot; matrix 1s 5in1 ii flight controller</span>
-              <span class="tag">affiliate</span>
-              <span class="g-arrow">&#8599;</span>
-            </a>
-            <a href="https://hqprop.com/hq-ultralight-whoop-prop-12x09x331mm-2cw2ccw-pc-1mm-shaft-p0439.html" target="_blank" rel="noopener">
-              <span class="g-name">hqprop 1.2x0.9x3</span>
-              <span class="g-desc">hqprop &middot; ultralight whoop 31mm &middot; pc &middot; 1mm shaft</span>
-              <span class="g-arrow">&#8599;</span>
-            </a>
-          </div>
-        </details>
-        <details class="drone">
-          <summary>
-            <span class="chev">&#9656;</span>
-            <span class="d-name">custom 85mm toothpick</span>
-            <span class="d-meta">6 parts</span>
-            <span class="caret">&#9662;</span>
-          </summary>
-          <div class="rows">
-            <a href="https://www.aliexpress.com/item/1005002352015396.html" target="_blank" rel="noopener">
-              <span class="g-name">twiglet 2 inch frame</span>
-              <span class="g-desc">aliexpress &middot; toothpick frame</span>
-              <span class="g-arrow">&#8599;</span>
-            </a>
-            <a href="https://betafpv.com/products/1102-13500kv-brushless-motors?_pos=24&_sid=2bd195707&_ss=r&sca_ref=10599564.SNgOWgnY2Y&utm_source=socialmedia&utm_medium=socialmedia&utm_campaign=affiliate-dave-cuyler-cruz" target="_blank" rel="noopener">
-              <span class="g-name">1102 22000kv (2022)</span>
-              <span class="g-desc">betafpv &middot; 1102 brushless motors</span>
-              <span class="tag">affiliate</span>
-              <span class="g-arrow">&#8599;</span>
-            </a>
-            <a href="https://hqprop.com/hq-ultralight-whoop-prop-18x12x345mm-2cw2ccw-poly-carbonate-p0410.html" target="_blank" rel="noopener">
-              <span class="g-name">hqprop 1.8x1.2x3</span>
-              <span class="g-desc">hqprop &middot; ultralight whoop 45mm &middot; pc &middot; 1.5mm shaft</span>
-              <span class="g-arrow">&#8599;</span>
-            </a>
-            <a href="https://betafpv.com/products/matrix-1s-brushless-flight-controller?_pos=19&_sid=e5e6de231&_ss=r&sca_ref=10599564.SNgOWgnY2Y&utm_source=socialmedia&utm_medium=socialmedia&utm_campaign=affiliate-dave-cuyler-cruz" target="_blank" rel="noopener">
-              <span class="g-name">matrix 5 in 1 v1</span>
-              <span class="g-desc">betafpv &middot; matrix 1s brushless flight controller</span>
-              <span class="tag">affiliate</span>
-              <span class="g-arrow">&#8599;</span>
-            </a>
-            <a href="https://betafpv.com/products/c03-fpv-micro-camera?_pos=1&_sid=ec0fd5941&_ss=r" target="_blank" rel="noopener">
-              <span class="g-name">c03 camera</span>
-              <span class="g-desc">betafpv &middot; c03 fpv micro camera</span>
-              <span class="g-arrow">&#8599;</span>
-            </a>
-            <a href="https://betafpv.com/products/canopy-for-micro-camera-2022?variant=39858772902022&sca_ref=10599564.SNgOWgnY2Y&utm_source=socialmedia&utm_medium=socialmedia&utm_campaign=affiliate-dave-cuyler-cruz" target="_blank" rel="noopener">
-              <span class="g-name">meteor canopy</span>
-              <span class="g-desc">betafpv &middot; canopy for micro camera (2022)</span>
-              <span class="tag">affiliate</span>
-              <span class="g-arrow">&#8599;</span>
-            </a>
-          </div>
-        </details>
-
-        <p class="section-title">my kit</p>
-        <div class="gear">
-          <a href="https://www.skyzonefpv.com/collections/goggles/products/skyzone-cobra-x-v2-5-8ghz-48ch-steadyview-receiver-fpv-goggles-with-dvr" target="_blank" rel="noopener">
-            <span class="g-name">goggles</span>
-            <span class="g-desc">skyzone &middot; cobra x v4 &middot; 5.8ghz 48ch steadyview &middot; dvr</span>
-            <span class="g-arrow">&#8599;</span>
-          </a>
-          <a href="https://radiomasterrc.com/products/pocket-radio-controller-m2" target="_blank" rel="noopener">
-            <span class="g-name">controller</span>
-            <span class="g-desc">radiomaster &middot; pocket radio controller m2</span>
-            <span class="g-arrow">&#8599;</span>
-          </a>
-          <a href="https://betafpv.com/products/lava-ii-1s-battery?srsltid=AfmBOoqkAAnUP0O_Y0j9_e5HsWv-XOA1eJokiFqP23ps_zGtk1LMipHy&sca_ref=10599564.SNgOWgnY2Y&utm_source=socialmedia&utm_medium=socialmedia&utm_campaign=affiliate-dave-cuyler-cruz" target="_blank" rel="noopener">
-            <span class="g-name">batteries</span>
-            <span class="g-desc">betafpv &middot; lava ii 1s</span>
-            <span class="tag">affiliate</span>
-            <span class="g-arrow">&#8599;</span>
-          </a>
-        </div>
-
-        <p class="disc">
-          links here to the BetaFPV website are affiliate links, earning me a commission
-          from purchases with no extra cost to you.
-        </p>
-
-        <p class="sub">
-          <a href="https://novafpv.carrd.co" target="_blank" rel="noopener">novafpv.carrd.co</a>
-          is moving here and will soon be retired.
-        </p>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Nova's FPV builds, flights, and urban_town_sg map for The Zone.">
+  <title>Nova FPV</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; min-height:100vh; padding:24px; background:#000; color:#f5f5f5; font-family:'JetBrains Mono',monospace; }
+    @media(max-width:700px) { body { padding:16px; } }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+  </style>
+<style>
+  .portfolio { max-width: 1120px; margin: 0 auto; color: #f5f5f5; font-family: 'JetBrains Mono', monospace; }
+  .portfolio * { box-sizing: border-box; }
+  .pnav { display:flex; justify-content:space-between; align-items:center; padding:12px 0 22px; border-bottom:1px solid #353535; color:#aaa; font-size:12px; letter-spacing:.08em; }
+  .pnav a { color:#aaa; text-decoration:none; }
+  .pnav a:hover { color:#fff; }
+  .pnav .brand { color:#fff; font-weight:700; font-size:14px; }
+  .pnav span:last-child { word-spacing:18px; }
+  .hero { display:grid; grid-template-columns:1fr .85fr; gap:32px; padding:34px 0 42px; align-items:center; }
+  .intro { display:flex; flex-direction:column; justify-content:center; min-height:330px; }
+  .logo-stage { position:relative; width:min(100%, 540px); aspect-ratio:2/1; }
+  .nova-logo { position:absolute; inset:0; display:block; width:100%; height:100%; overflow:visible; }
+  .nova-video { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:fill; mix-blend-mode:screen; opacity:0; }
+  .logo-stage.video-on .nova-logo, .logo-stage.video-flash .nova-logo { opacity:0; }
+  .logo-stage.video-on .nova-video, .logo-stage.video-flash .nova-video { opacity:1; }
+  .nova-logo path { opacity:0; transform:translateY(12px); animation:logo-in .5s cubic-bezier(.2,.7,.2,1) forwards; }
+  .nova-logo #nova-n { animation-delay:.05s; }
+  .nova-logo #nova-o { animation-delay:.12s; }
+  .nova-logo #nova-v { animation-delay:.19s; }
+  .nova-logo #nova-a { animation-delay:.26s; }
+  .nova-logo #fpv-dot { animation-delay:.34s; }
+  .nova-logo #fpv-f { animation-delay:.41s; }
+  .nova-logo #fpv-p { animation-delay:.48s; }
+  .nova-logo #fpv-v { animation-delay:.55s; }
+  .nova-logo #arrow { animation:arrow-in .85s cubic-bezier(.2,.7,.2,1) .25s both; transform-origin:center; }
+  @keyframes logo-in { to { opacity:1; transform:translateY(0); } }
+  @keyframes arrow-in { from { opacity:0; transform:translate(-12px,12px); } to { opacity:1; transform:translate(0,0); } }
+  .intro h1 { font-size:clamp(25px,3vw,34px); line-height:1.2; margin:18px 0 8px; letter-spacing:-.04em; font-weight:500; }
+  .intro p { color:#c4c4c4; font-size:13px; line-height:1.8; max-width:470px; }
+  .links { display:flex; gap:10px; margin-top:24px; flex-wrap:wrap; }
+  .links a { padding:9px 13px; border:1px solid #494949; border-radius:5px; font-size:12px; color:#fff; text-decoration:none; }
+  .links a:hover { border-color:#aaa; }
+  .portrait { min-height:330px; width:100%; height:100%; object-fit:cover; object-position:center 35%; border-radius:7px; border:1px solid #383838; }
+  .sectionhead { display:flex; align-items:baseline; justify-content:space-between; border-bottom:1px solid #393939; padding-bottom:11px; margin:8px 0 16px; }
+  .sectionhead h2 { margin:0; font-size:17px; letter-spacing:-.03em; }
+  .sectionhead small { color:#999; font-size:10px; letter-spacing:.12em; text-transform:uppercase; }
+  .builds { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .build { border:1px solid #383838; border-radius:7px; overflow:hidden; background:#0b0b0b; transition:border-color .2s ease, transform .2s ease; }
+  .build:hover { border-color:#666; transform:translateY(-2px); }
+  .build img { width:100%; height:260px; object-fit:cover; display:block; }
+  .build:first-child img { object-position:center 54%; }
+  .buildtxt { padding:17px 18px 19px; }
+  .buildtxt small { color:#999; font-size:10px; }
+  .buildtxt h3 { margin:6px 0 6px; font-size:17px; }
+  .buildtxt p { margin:0; color:#b5b5b5; font-size:11px; line-height:1.6; }
+  .buildtxt a { color:#fff; text-decoration:underline; text-decoration-color:#777; text-underline-offset:3px; }
+  .buildtxt a:hover { text-decoration-color:#fff; }
+  .buildlinks { display:flex; gap:14px; flex-wrap:wrap; margin-top:12px; font-size:11px; }
+  .flight { margin-top:36px; }
+  .flight img { display:block; width:min(100%, 720px); max-height:440px; margin:0 auto; object-fit:contain; border:1px solid #383838; border-radius:7px; }
+  .map { margin-top:36px; }
+  .mapintro { display:flex; justify-content:space-between; gap:24px; align-items:end; margin:0 0 15px; }
+  .mapintro p { max-width:510px; font-size:11px; color:#aaa; line-height:1.7; margin:0; }
+  .carousel { max-width:920px; margin:0 auto; }
+  .slide { position:relative; aspect-ratio:16/10; overflow:hidden; border:1px solid #383838; border-radius:7px; background:#090909; }
+  .slide img { display:block; width:100%; height:100%; object-fit:cover; opacity:1; transition:opacity .22s ease; }
+  .slide img.changing { opacity:.25; }
+  .slide-btn { position:absolute; top:50%; transform:translateY(-50%); display:grid; place-items:center; width:42px; height:42px; border:1px solid #ffffff66; border-radius:50%; background:#0009; color:#fff; cursor:pointer; font:inherit; font-size:20px; transition:background .2s ease, border-color .2s ease; }
+  .slide-btn:hover { background:#000e; border-color:#fff; }
+  .slide-btn:focus-visible, .car-control:focus-visible, .dot:focus-visible { outline:2px solid #fff; outline-offset:3px; }
+  .slide-btn.prev { left:14px; }
+  .slide-btn.next { right:14px; }
+  .carfooter { display:flex; align-items:center; gap:16px; padding-top:12px; }
+  .caption { flex:1; color:#bdbdbd; font-size:11px; }
+  .car-controls { display:flex; align-items:center; gap:12px; }
+  .car-control { min-width:34px; min-height:34px; padding:6px 9px; border:1px solid #454545; border-radius:5px; background:transparent; color:#fff; cursor:pointer; font:inherit; font-size:11px; }
+  .car-control:hover { background:#ffffff12; border-color:#777; }
+  .counter { min-width:48px; text-align:center; color:#999; font-size:10px; font-variant-numeric:tabular-nums; }
+  .dots { display:flex; justify-content:center; gap:8px; padding-top:14px; }
+  .dot { width:8px; height:8px; padding:0; border:0; border-radius:50%; background:#555; cursor:pointer; transition:background .2s ease, transform .2s ease; }
+  .dot[aria-current="true"] { background:#fff; transform:scale(1.2); }
+  @media(prefers-reduced-motion:reduce) { .slide img, .dot, .slide-btn, .car-control { transition:none; } }
+  .footer { display:flex; justify-content:space-between; border-top:1px solid #353535; margin-top:30px; padding:15px 0 6px; color:#777; font-size:10px; }
+  .footer a { color:#999; text-decoration:none; }
+  .footer a:hover { color:#fff; }
+  @media(max-width:700px) { .hero { grid-template-columns:1fr; gap:18px; padding-top:22px; } .intro { min-height:0; padding:12px 0 0; } .logo-stage { width:min(100%, 420px); } .portrait { min-height:260px; max-height:360px; } .builds { grid-template-columns:1fr; } .build img { height:250px; } .mapintro { display:block; } .mapintro p { margin-top:9px; } .carfooter { flex-wrap:wrap; } .car-controls { width:100%; justify-content:space-between; } .slide-btn { width:38px; height:38px; } .pnav span:last-child { word-spacing:8px; } }
+  @media(prefers-reduced-motion:reduce) { .nova-logo path, .build { animation:none; transition:none; opacity:1; transform:none; } .nova-video { display:none; } .logo-stage.video-on .nova-logo, .logo-stage.video-flash .nova-logo { opacity:1; } }
+</style>
+</head>
+<body>
+<div class="portfolio" id="top">
+  <nav class="pnav" aria-label="Page"><a class="brand" href="#top">nova.fpv</a><span><a href="#builds">builds</a> / <a href="#map">map</a> / <a href="#links">links</a></span></nav>
+  <section class="hero">
+    <div class="intro">
+      <div class="logo-stage" id="logoStage">
+      <svg class="nova-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1000" role="img" aria-labelledby="nova-title">
+        <title id="nova-title">Nova FPV</title>
+        <g fill="#fff" fill-rule="evenodd">
+          <path id="nova-n" d="M91 122.5H309C360 122.5 380.6 135 380.6 179V412.3H308.6V210C308.6 195 302.6 191 286 191H163.1V412.3H91Z"/>
+          <path id="nova-o" d="M503 122.5H650C701 122.5 721.3 135 721.3 179V356C721.3 399.5 701 412.3 650 412.3H503C452 412.3 431.5 399.5 431.5 356V179C431.5 135 452 122.5 503 122.5ZM524 191C508.5 191 503.6 195.5 503.6 209.5V325.1C503.6 339.1 508.5 343.8 524 343.8H628.5C644 343.8 649.1 339.1 649.1 325.1V209.5C649.1 195.5 644 191 628.5 191Z"/>
+          <path id="nova-v" d="M752.8 122.5H830.3L900.7 312.2L971.1 122.5H1045.6L935.4 412.3H864Z"/>
+          <path id="nova-a" d="M1077 122.5H1295C1346 122.5 1366.8 135 1366.8 179V412.3H1148.4C1097.4 412.3 1077 399.5 1077 356V285.8C1077 245.5 1100.4 232.9 1148.4 232.9H1294V210C1294 195 1288 191 1272 191H1077ZM1169 301.3C1154 301.3 1149.1 306 1149.1 319.2V325.8C1149.1 339 1154 343.8 1169 343.8H1294V301.3Z"/>
+          <path id="fpv-dot" d="M82.3 761.7H154.6V830.2H82.3Z"/>
+          <path id="fpv-f" d="M203.1 830.2V481.7C203.1 444 221 426 272 426H347.9V494.9H297C281 494.9 275.2 499.5 275.2 514V540.4H347.9V609H275.2V830.2Z"/>
+          <path id="fpv-p" d="M390.4 540.4H608.6C659.6 540.4 680.1 553.2 680.1 597V774C680.1 817.4 659.6 830.2 608.6 830.2H462.5V944.8H390.4ZM462.5 609V761.7H587.8C603.3 761.7 608 757.1 608 743.1V627.7C608 613.6 603.3 609 587.8 609Z"/>
+          <path id="fpv-v" d="M734.1 540.4H806.2V761.7H858.2C874.9 761.7 879.1 757.8 884.2 742.9L952.2 540.4H1028L944.4 787C932 823 919.5 830.2 870 830.2H734.1Z"/>
+          <path id="arrow" d="M1392.9 372H1870.2A29.8 29.8 0 0 1 1900 401.8V879.1H1840.4V473.5L1414.1 899.9L1372 857.8L1798.4 431.6H1392.9Z"/>
+        </g>
+      </svg>
+      <video class="nova-video" id="novaVideo" muted playsinline loop preload="auto" poster="assets/nova-static-poster.jpg" aria-hidden="true">
+        <source src="assets/nova-static-web.mp4" type="video/mp4">
+      </video>
       </div>
-    </main>
+      <h1>Hey, I'm Nova.</h1>
+      <p>I fly tiny whoops, build my own quads, and made a map for The Zone. Glad you’re here.</p>
+      <div class="links" id="links"><a href="https://www.instagram.com/nova.fpvee/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://www.youtube.com/@nova_FPV" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div>
+    </div>
+    <img class="portrait" src="assets/dave.jpg" alt="Nova flying FPV at Marine Terrace">
+  </section>
+  <section id="builds">
+    <div class="sectionhead"><h2>my builds</h2></div>
+    <div class="builds">
+      <article class="build"><img src="assets/air65-photo.jpeg" alt="My purple 65mm whoop with a printed camera canopy"><div class="buildtxt"><h3>65mm freestyle whoop</h3><p><a href="https://www.tinywhoop.com/products/vci0702prodb?variant=50901833384100" target="_blank" rel="noopener">VCI Pro DB 0702 · 30,000KV motors</a> · <a href="https://www.thingiverse.com/thing:6977581" target="_blank" rel="noopener">CRWorks canopy</a></p><div class="buildlinks"><a href="https://betafpv.com/products/air65-ii-brushless-whoop-quadcopter?variant=43035791229062&sca_ref=10599564.SNgOWgnY2Y&utm_source=socialmedia&utm_medium=socialmedia&utm_campaign=affiliate-dave-cuyler-cruz" target="_blank" rel="noopener">Air65 II BNF ↗</a><a href="https://betafpv.com/products/air65-ii-brushless-whoop-frame?variant=42083839017094&sca_ref=10599564.SNgOWgnY2Y&utm_source=socialmedia&utm_medium=socialmedia&utm_campaign=affiliate-dave-cuyler-cruz" target="_blank" rel="noopener">Frame ↗</a><a href="https://betafpv.com/products/matrix-1s-5in1-ii-brushless-flight-controller?_pos=2&_sid=272d3f887&_ss=r&sca_ref=10599564.SNgOWgnY2Y&utm_source=socialmedia&utm_medium=socialmedia&utm_campaign=affiliate-dave-cuyler-cruz" target="_blank" rel="noopener">AIO ↗</a><a href="https://hqprop.com/hq-ultralight-whoop-prop-12x09x331mm-2cw2ccw-pc-1mm-shaft-p0439.html" target="_blank" rel="noopener">Props ↗</a></div></div></article>
+      <article class="build"><img src="assets/toothpick-photo.jpg" alt="Close-up of my 45mm toothpick quad and white camera canopy"><div class="buildtxt"><h3>45mm toothpick</h3><div class="buildlinks"><a href="https://www.aliexpress.com/item/1005002352015396.html" target="_blank" rel="noopener">Twiglet frame ↗</a><a href="https://betafpv.com/products/1102-13500kv-brushless-motors?_pos=24&_sid=2bd195707&_ss=r&sca_ref=10599564.SNgOWgnY2Y&utm_source=socialmedia&utm_medium=socialmedia&utm_campaign=affiliate-dave-cuyler-cruz" target="_blank" rel="noopener">1102 motors ↗</a><a href="https://hqprop.com/hq-ultralight-whoop-prop-18x12x345mm-2cw2ccw-poly-carbonate-p0410.html" target="_blank" rel="noopener">HQProp ↗</a><a href="https://betafpv.com/products/matrix-1s-brushless-flight-controller?_pos=19&_sid=e5e6de231&_ss=r&sca_ref=10599564.SNgOWgnY2Y&utm_source=socialmedia&utm_medium=socialmedia&utm_campaign=affiliate-dave-cuyler-cruz" target="_blank" rel="noopener">Flight controller ↗</a><a href="https://betafpv.com/products/c03-fpv-micro-camera?_pos=1&_sid=ec0fd5941&_ss=r" target="_blank" rel="noopener">Camera ↗</a><a href="https://betafpv.com/products/canopy-for-micro-camera-2022?variant=39858772902022&sca_ref=10599564.SNgOWgnY2Y&utm_source=socialmedia&utm_medium=socialmedia&utm_campaign=affiliate-dave-cuyler-cruz" target="_blank" rel="noopener">Canopy ↗</a></div></div></article>
+    </div>
+  </section>
+  <section class="flight" aria-labelledby="flight-title">
+    <div class="sectionhead"><h2 id="flight-title">in flight</h2></div>
+    <img src="assets/flight.gif" alt="Nova's quad flying through a short FPV clip" loading="lazy">
+  </section>
+  <section class="map" id="map">
+    <div class="sectionhead"><h2>urban_town_sg</h2></div>
+    <div class="mapintro"><p>I also made my own map for The Zone.</p></div>
+    <div class="carousel" id="mapCarousel" role="region" aria-roledescription="carousel" aria-label="urban_town_sg map pictures">
+      <div class="slide">
+        <img id="mapSlide" src="assets/map-station.png" alt="Marine Terrace station escalators">
+        <button class="slide-btn prev" type="button" aria-label="Previous picture">&#8249;</button>
+        <button class="slide-btn next" type="button" aria-label="Next picture">&#8250;</button>
+      </div>
+      <div class="carfooter">
+        <div class="caption" id="mapCaption">Marine Terrace station</div>
+        <div class="car-controls">
+          <button class="car-control" id="mapPause" type="button" aria-pressed="false" aria-label="Pause automatic slideshow">pause</button>
+          <button class="car-control" id="mapPrev" type="button" aria-label="Previous picture">&#8592;</button>
+          <span class="counter" id="mapCounter" aria-live="polite">01 / 10</span>
+          <button class="car-control" id="mapNext" type="button" aria-label="Next picture">&#8594;</button>
+        </div>
+      </div>
+      <div class="dots" id="mapDots" aria-label="Choose a map picture"></div>
+    </div>
+  </section>
+  <footer class="footer"><a href="../">← home</a><span>site version 0.7</span></footer>
+</div>
+<script>
+(() => {
+  const logoStage = document.getElementById("logoStage");
+  const logoVideo = document.getElementById("novaVideo");
+  const reducedLogoMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reducedLogoMotion) {
+    window.setTimeout(() => {
+      logoVideo.play().then(() => {
+        let flicker = 0;
+        const flickerTimer = window.setInterval(() => {
+          flicker += 1;
+          if (Math.random() < Math.min(0.25 + flicker * 0.035, 0.9)) {
+            logoStage.classList.add("video-flash");
+          } else {
+            logoStage.classList.remove("video-flash");
+          }
+          if (flicker >= 24) {
+            window.clearInterval(flickerTimer);
+            logoStage.classList.remove("video-flash");
+            logoStage.classList.add("video-on");
+          }
+        }, 65);
+      }).catch(() => {});
+    }, 1500);
+  }
 
-    <footer><a href="../">&larr; home</a> &nbsp;|&nbsp; site version 0.7</footer>
-    <script>
-      // Smooth <details> dropdowns — height + fade, desktop & mobile, honors reduced motion.
-      (() => {
-        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        const dur = 280;
-        const ease = "cubic-bezier(0.4, 0, 0.2, 1)";
+  const slides = [
+    { src: "assets/map-station.png", alt: "Marine Terrace station escalators", caption: "Marine Terrace station" },
+    { src: "assets/map-garage.png", alt: "Levels inside the multi-storey car park", caption: "Multi-storey car park" },
+    { src: "assets/map-dragon.png", alt: "Dragon playground beside the housing blocks", caption: "Dragon playground" },
+    { src: "assets/map-arterial.png", alt: "Bus stop and arterial road", caption: "Bus stop" },
+    { src: "assets/map-gallery.png", alt: "Covered corridor beside the housing blocks", caption: "Gallery view" },
+    { src: "assets/map-stairs.png", alt: "Concrete stairwell between floors", caption: "Stairwell" },
+    { src: "assets/map-canal.png", alt: "Canal beneath a pedestrian bridge", caption: "Canal" },
+    { src: "assets/map-landscaping.png", alt: "Landscaped garden beds and benches", caption: "Landscaping" },
+    { src: "assets/map-rooftop.png", alt: "Rooftop playground with slide and climbing frame", caption: "Rooftop playground" },
+    { src: "assets/map-linkway.png", alt: "Covered linkway through the housing estate", caption: "Linkway" },
+  ];
+  const image = document.getElementById("mapSlide");
+  const caption = document.getElementById("mapCaption");
+  const counter = document.getElementById("mapCounter");
+  const dots = document.getElementById("mapDots");
+  const pause = document.getElementById("mapPause");
+  const carousel = document.getElementById("mapCarousel");
+  let index = 0;
+  let timer;
+  let paused = false;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-        document.querySelectorAll("details.drone").forEach((d) => {
-          const summary = d.querySelector("summary");
-          const content = d.querySelector(".rows");
-          if (!summary || !content) return;
-          let current = [];
+  function show(next) {
+    index = (next + slides.length) % slides.length;
+    const slide = slides[index];
+    image.classList.add("changing");
+    window.setTimeout(() => {
+      image.src = slide.src;
+      image.alt = slide.alt;
+      caption.textContent = slide.caption;
+      counter.textContent = String(index + 1).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0");
+      [...dots.children].forEach((dot, i) => dot.setAttribute("aria-current", String(i === index)));
+      image.classList.remove("changing");
+    }, 100);
+  }
 
-          const stop = () => {
-            current.forEach((a) => a.cancel());
-            current = [];
-          };
+  function restart() {
+    window.clearInterval(timer);
+    if (!paused && !reduced) timer = window.setInterval(() => show(index + 1), 5000);
+  }
 
-          summary.addEventListener("click", (e) => {
-            e.preventDefault();
+  slides.forEach((slide, i) => {
+    const dot = document.createElement("button");
+    dot.className = "dot";
+    dot.type = "button";
+    dot.setAttribute("aria-label", "Show picture " + (i + 1) + ": " + slide.caption);
+    dot.setAttribute("aria-current", String(i === 0));
+    dot.addEventListener("click", () => { show(i); restart(); });
+    dots.appendChild(dot);
+  });
 
-            if (reduce) {
-              d.open = !d.open;
-              d.classList.toggle("open", d.open);
-              return;
-            }
-
-            stop();
-            const isOpen = d.classList.contains("open");
-            const from = parseFloat(getComputedStyle(d).height);
-
-            if (!isOpen) {
-              d.open = true;
-              d.classList.add("open");
-              const to = summary.offsetHeight + content.offsetHeight;
-              current = [
-                d.animate([{ height: from + "px" }, { height: to + "px" }], { duration: dur, easing: ease }),
-                content.animate([{ opacity: 0 }, { opacity: 1 }], { duration: dur, easing: ease }),
-              ];
-            } else {
-              d.classList.remove("open");
-              const to = summary.offsetHeight;
-              const heightAnim = d.animate([{ height: from + "px" }, { height: to + "px" }], { duration: dur, easing: ease });
-              heightAnim.onfinish = () => { d.open = false; };
-              current = [
-                heightAnim,
-                content.animate([{ opacity: 1 }, { opacity: 0 }], { duration: dur, easing: ease }),
-              ];
-            }
-          });
-        });
-      })();
-    </script>
-  </body>
+  carousel.querySelectorAll(".prev, #mapPrev").forEach((button) => button.addEventListener("click", () => { show(index - 1); restart(); }));
+  carousel.querySelectorAll(".next, #mapNext").forEach((button) => button.addEventListener("click", () => { show(index + 1); restart(); }));
+  pause.addEventListener("click", () => {
+    paused = !paused;
+    pause.textContent = paused ? "play" : "pause";
+    pause.setAttribute("aria-pressed", String(paused));
+    pause.setAttribute("aria-label", paused ? "Resume automatic slideshow" : "Pause automatic slideshow");
+    restart();
+  });
+  carousel.addEventListener("mouseenter", () => window.clearInterval(timer));
+  carousel.addEventListener("mouseleave", restart);
+  carousel.addEventListener("focusin", () => window.clearInterval(timer));
+  carousel.addEventListener("focusout", (event) => { if (!carousel.contains(event.relatedTarget)) restart(); });
+  document.addEventListener("visibilitychange", () => document.hidden ? window.clearInterval(timer) : restart());
+  restart();
+})();
+</script>
+</body>
 </html>
