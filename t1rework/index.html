@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>SK UI Rework — Heltec Mesh Node T1</title>
   <link rel="icon" href="/favicon.svg">
-  <link rel="stylesheet" href="style.css">
-  <script type="module" src="flash.js"></script>
-  <script type="module" src="tour.js"></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script type="module" src="flash.js?v=3"></script>
+  <script type="module" src="tour.js?v=3"></script>
 </head>
 <body>
 <main>
@@ -16,7 +16,13 @@
     <p>Unofficial firmware for the Heltec Mesh Node T1</p>
   </header>
   <form autocomplete="off">
-    <fieldset>
+    <div id="intro" hidden>
+      <strong>Choose a theme to start the interactive tour</strong>
+      <p>Try the virtual T1 before you install. No device needed.</p>
+      <div class="themes"></div>
+      <button type="button" class="plain skip">Skip to flashing</button>
+    </div>
+    <fieldset id="picker">
       <legend>Startup theme</legend>
       <div class="themes">
         <label><img src="minimal-dark.png" alt=""><input type="radio" name="theme" value="minimal-dark">Minimal Dark</label>
@@ -25,11 +31,6 @@
         <label><img src="night-red.png" alt=""><input type="radio" name="theme" value="night-red" checked>Night Red</label>
       </div>
     </fieldset>
-    <div id="intro" hidden>
-      <p>Try the two buttons on a virtual T1 before you install. No device needed.</p>
-      <button type="button" id="start">Start interactive tour</button>
-      <button type="button" class="plain skip">Skip to flashing</button>
-    </div>
     <section id="installer">
     <div class="version"><strong>Meshtastic</strong><span>2.8.3</span></div>
     <fieldset class="terms">

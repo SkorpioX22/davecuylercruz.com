@@ -37,7 +37,11 @@ button.plain{background:none;color:var(--muted);font:500 15px Work,system-ui;pad
 button.plain:enabled:hover{color:white;text-decoration:underline}
 button.plain:disabled{opacity:.5}
 #intro{margin-top:24px}
-#intro .plain,#finish .plain{margin-left:20px}
+#intro .themes button{padding:8px 8px 12px;border:1px solid var(--line);border-radius:8px;background:#1b1c1e;color:white;text-align:left;font-size:16px}
+#intro .themes button:hover,#intro .themes button:focus-visible{border-color:var(--accent)}
+#intro .themes span{display:block;font-size:14px;font-weight:500;margin-top:6px;color:var(--accent)}
+#intro .skip{margin:14px 0 0;text-decoration:underline}
+#finish .plain{margin-left:20px}
 #replay{margin-top:12px;text-decoration:underline}
 #finish .screen{width:160px;margin-bottom:22px;--offset:0%}
 nav,.links{display:flex;justify-content:space-between;align-items:center}

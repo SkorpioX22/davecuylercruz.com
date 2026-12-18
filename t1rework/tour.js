@@ -146,6 +146,7 @@ function show(mode) {
   $('header').hidden = form.hidden = tour;
   $('#tour').hidden = !tour;
   $('#intro').hidden = mode !== 'start';
+  $('#picker').hidden = mode !== 'flash';
   $('#installer').hidden = mode !== 'flash';
   if (tour) {
     $('#tour').style.setProperty('--sheet',`url("${form.elements.theme.value}-tour.png")`);
@@ -157,7 +158,22 @@ function show(mode) {
   }
   window.scrollTo(0,0);
 }
-$('#start').onclick = $('#replay').onclick = $('#restart').onclick = () => show('tour');
+for (const label of document.querySelectorAll('#picker label')) {
+  const input = label.querySelector('input');
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.append(label.querySelector('img').cloneNode(), label.textContent);
+  const caption = document.createElement('span');
+  caption.textContent = 'Start tour';
+  button.append(caption);
+  button.onclick = () => {
+    input.checked = true;
+    input.dispatchEvent(new Event('change', {bubbles:true}));
+    show('tour');
+  };
+  $('#intro .themes').append(button);
+}
+$('#replay').onclick = $('#restart').onclick = () => show('tour');
 $('#change').onclick = () => show('start');
 document.querySelectorAll('.skip').forEach(button => button.onclick = () => show('flash'));
 $('#replay').hidden = false;
