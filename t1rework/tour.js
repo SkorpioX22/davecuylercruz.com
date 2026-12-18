@@ -61,14 +61,7 @@ function render(focus = false) {
   $('.meter div').style.width = `${practice || done ? 100 : (step+1)*100/lessons.length}%`;
   $('#hint').textContent = '';
   if (done) {
-    const theme = form.elements.theme.value;
-    for (const [id,title,body] of [
-      ['bug','Bug','Starting screen:\nTaps and holds:\nExpected:\nWhat opened instead (including any stock UI):\nHow often:'],
-      ['idea','Suggestion','What I was trying to do:\nMy suggestion:\nHow it would help:']
-    ]) {
-      const params = new URLSearchParams({title:`[T1 ${title}] `,body:`SK UI Rework · Meshtastic 2.8.3 · ${theme}\n\n${body}`});
-      $('#'+id).href = 'https://github.com/SkorpioX22/davecuylercruz.com/issues/new?' + params;
-    }
+    $('#copied').textContent = '';
     $('#finish h2').focus();
     return;
   }
@@ -136,6 +129,14 @@ sides.forEach((button,i) => {
 window.addEventListener('blur',cancel);
 keys.forEach((key,i) => key.onclick = () => act(i));
 range.oninput = screen;
+$('#copy-name').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText($('#username').textContent);
+    $('#copied').textContent = 'Copied';
+  } catch {
+    $('#copied').textContent = 'Select the username above to copy it.';
+  }
+};
 $('#prev').onclick = () => slide(practice ? 0 : step-1);
 $('#next').onclick = () => slide(practice ? lessons.length : step+1);
 $('#practice').onclick = () => { slide(0,true); $('#copy h2').focus(); };

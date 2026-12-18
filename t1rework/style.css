@@ -44,7 +44,7 @@ button.plain:disabled{opacity:.5}
 #finish .plain{margin-left:20px}
 #replay{margin-top:12px;text-decoration:underline}
 #finish .screen{width:160px;margin-bottom:22px;--offset:0%}
-nav,.links{display:flex;justify-content:space-between;align-items:center}
+nav{display:flex;justify-content:space-between;align-items:center}
 #count{font-size:14px;font-variant-numeric:tabular-nums;color:var(--accent)}
 .meter{height:3px;background:var(--line);margin:6px 0 32px}
 .meter div{height:100%;background:var(--accent);transition:width .25s ease}
@@ -70,8 +70,9 @@ h2:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 #dial{display:flex;align-items:center;margin-bottom:12px;font-size:14px}
 #dial input{flex:1;width:100%;margin-left:12px;height:24px}
 #finish{max-width:610px;margin:auto}
-.links{justify-content:start;gap:24px;color:var(--accent);padding:8px 0}
-.links+p{font-size:14px;margin:10px 0 24px}
+#username{color:var(--accent);user-select:all}
+#finish #copy-name{margin:0 12px 0 0;color:var(--accent);text-decoration:underline}
+#copied{font-size:14px}
 @media(max-width:700px){
   main:has(#tour:not([hidden])){margin-top:6px}
   .meter{margin:0 0 14px}

@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>SK UI Rework — Heltec Mesh Node T1</title>
   <link rel="icon" href="/favicon.svg">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <script type="module" src="flash.js?v=3"></script>
-  <script type="module" src="tour.js?v=3"></script>
+  <script type="module" src="tour.js?v=4"></script>
 </head>
 <body>
 <main>
@@ -79,11 +79,12 @@
     <div id="finish" hidden>
       <div class="screen" role="img" aria-label="T1 Home"></div>
       <h2 tabindex="-1">What did you notice?</h2>
-      <p>Once you’ve tried the rework on your T1, please report any bugs. Watch for actions that unexpectedly open the regular Meshtastic UI, especially when going back.</p>
+      <p>DM me on Discord at <strong id="username">olcreeps</strong> with any bugs or suggestions.</p>
+      <button id="copy-name" class="plain">Copy Discord username</button>
+      <span id="copied" aria-live="polite"></span>
+      <p>Watch for actions that unexpectedly open the regular Meshtastic UI, especially when going back.</p>
       <p>Tell me where you started, which buttons you tapped or held, and what opened instead. Some advanced settings and Classic screens intentionally use the original UI.</p>
       <p>Have a better way to use the two buttons, or an idea for a new feature? I’d love to hear it.</p>
-      <div class="links"><a id="bug" target="_blank" rel="noopener">Report a bug</a><a id="idea" target="_blank" rel="noopener">Suggest a change</a></div>
-      <p>Reports are public on GitHub. Leave out keys, messages and precise locations.</p>
       <button class="skip">Continue to flashing</button>
       <button class="plain" id="practice">Free practice</button>
       <button class="plain" id="restart">Replay tour</button>
