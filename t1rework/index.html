@@ -7,6 +7,7 @@
   <link rel="icon" href="/favicon.svg">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="flash.js"></script>
+  <script type="module" src="tour.js"></script>
 </head>
 <body>
 <main>
@@ -24,6 +25,12 @@
         <label><img src="night-red.png" alt=""><input type="radio" name="theme" value="night-red" checked>Night Red</label>
       </div>
     </fieldset>
+    <div id="intro" hidden>
+      <p>Try the two buttons on a virtual T1 before you install. No device needed.</p>
+      <button type="button" id="start">Start interactive tour</button>
+      <button type="button" class="plain skip">Skip to flashing</button>
+    </div>
+    <section id="installer">
     <div class="version"><strong>Meshtastic</strong><span>2.8.3</span></div>
     <fieldset class="terms">
       <legend>Before flashing</legend>
@@ -41,7 +48,46 @@
       <button type="button" disabled>Download UF2</button>
       <p>To restore stock firmware, repeat with the Heltec Mesh Node T1 UF2 from the <a href="https://github.com/meshtastic/firmware/releases/tag/v2.8.3.65961e2">official nRF52840 release</a>. Restore your backup if needed.</p>
     </details>
+    <button type="button" class="plain" id="replay" hidden>Replay tour</button>
+    </section>
   </form>
+  <section id="tour" hidden aria-label="Virtual T1">
+    <nav><button class="plain" id="change">Change theme</button><span id="count"></span><button class="plain skip">Skip to flashing</button></nav>
+    <div class="meter"><div></div></div>
+    <div id="lesson">
+      <div class="unit">
+        <img src="t1.webp" alt="Mesh Node T1">
+        <div class="screen"></div>
+        <button class="side" aria-label="Upper button 1">1</button>
+        <button class="side" aria-label="Lower button 2">2</button>
+      </div>
+      <div class="instructions">
+        <div class="screen" role="img" id="zoom"></div>
+        <div id="copy" aria-live="polite" aria-atomic="true">
+          <h2 tabindex="-1"></h2><p></p>
+        </div>
+        <label id="dial" hidden>Turn the T1 <input type="range" min="0" max="355" step="5" value="45"></label>
+        <div class="keys">
+          <span>1 · Upper</span><button>Tap · Previous</button><button>Hold · Back</button>
+          <span>2 · Lower</span><button>Tap · Next</button><button>Hold · Select</button>
+        </div>
+        <div id="hint" role="alert"></div>
+        <nav><button class="plain" id="prev">Previous slide</button><button class="plain" id="next">Next slide</button></nav>
+      </div>
+    </div>
+    <div id="finish" hidden>
+      <div class="screen" role="img" aria-label="T1 Home"></div>
+      <h2 tabindex="-1">What did you notice?</h2>
+      <p>Once you’ve tried the rework on your T1, please report any bugs. Watch for actions that unexpectedly open the regular Meshtastic UI, especially when going back.</p>
+      <p>Tell me where you started, which buttons you tapped or held, and what opened instead. Some advanced settings and Classic screens intentionally use the original UI.</p>
+      <p>Have a better way to use the two buttons, or an idea for a new feature? I’d love to hear it.</p>
+      <div class="links"><a id="bug" target="_blank" rel="noopener">Report a bug</a><a id="idea" target="_blank" rel="noopener">Suggest a change</a></div>
+      <p>Reports are public on GitHub. Leave out keys, messages and precise locations.</p>
+      <button class="skip">Continue to flashing</button>
+      <button class="plain" id="practice">Free practice</button>
+      <button class="plain" id="restart">Replay tour</button>
+    </div>
+  </section>
   <footer><a href="source-c8d25ad.zip">Firmware source</a><a href="LICENSE.txt">GPLv3</a><a href="OFL.txt">Font license</a></footer>
 </main>
 </body>

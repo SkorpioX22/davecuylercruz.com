@@ -1,7 +1,8 @@
 import { images } from './images.js';
 
 const form = document.querySelector('form');
-const [flash, download] = form.querySelectorAll('button');
+const flash = form.querySelector('button[type=submit]');
+const download = form.querySelector('details button');
 const status = form.querySelector('[role=status]');
 const direct = typeof window.showDirectoryPicker === 'function';
 const colors = {'minimal-dark':'#eeeeee', alpine:'#64e9d2', daylight:'#c9ebef', 'night-red':'#ff8369'};
@@ -10,7 +11,8 @@ let busy = false;
 function update() {
   const theme = form.elements.theme.value;
   const name = form.querySelector('input:checked[type=radio]').parentElement.textContent;
-  form.style.setProperty('--accent', colors[theme]);
+  document.documentElement.style.setProperty('--accent', colors[theme]);
+  form.querySelector('#replay').disabled = busy;
   flash.textContent = busy ? 'Working…' : `${direct ? 'Flash' : 'Download'} ${name}`;
   download.textContent = `Download ${name} UF2`;
   flash.disabled = download.disabled = busy || !form.checkValidity();
