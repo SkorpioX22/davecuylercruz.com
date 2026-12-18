@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SK UI Rework — Heltec Mesh Node T1</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="flash.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>SK UI Rework</h1>
+    <p>Unofficial firmware for the Heltec Mesh Node T1</p>
+  </header>
+  <form autocomplete="off">
+    <fieldset>
+      <legend>Startup theme</legend>
+      <div class="themes">
+        <label><img src="minimal-dark.png" alt=""><input type="radio" name="theme" value="minimal-dark">Minimal Dark</label>
+        <label><img src="alpine.png" alt=""><input type="radio" name="theme" value="alpine">Alpine</label>
+        <label><img src="daylight.png" alt=""><input type="radio" name="theme" value="daylight">Daylight</label>
+        <label><img src="night-red.png" alt=""><input type="radio" name="theme" value="night-red" checked>Night Red</label>
+      </div>
+    </fieldset>
+    <div class="version"><strong>Meshtastic</strong><span>2.8.3</span></div>
+    <fieldset class="terms">
+      <legend>Before flashing</legend>
+      <label><input type="checkbox" required>I have a Heltec Mesh Node T1 and have backed up my settings and keys.</label>
+      <label><input type="checkbox" required>I accept the risk of data loss or device failure. This firmware comes without warranty. I take responsibility for installing and using it.</label>
+    </fieldset>
+    <p id="guide">Connect with a USB data cable. Double-press the rear power button. Click Flash and choose the new T1 drive.</p>
+    <button type="submit" disabled aria-describedby="guide">Flash Night Red</button>
+    <p role="status"></p>
+    <noscript>Enable JavaScript to verify and install firmware.</noscript>
+    <details>
+      <summary>Manual install &amp; recovery</summary>
+      <p>On a computer, double-press the rear power button. Open the new drive and check INFO_UF2.TXT for Board-ID: mesh-node-t1 and SoftDevice: S140 6.1.1. Stop if either differs.</p>
+      <p>Accept both terms above. Download to your computer, then copy the UF2 to the drive. Keep USB connected until the T1 restarts.</p>
+      <button type="button" disabled>Download UF2</button>
+      <p>To restore stock firmware, repeat with the Heltec Mesh Node T1 UF2 from the <a href="https://github.com/meshtastic/firmware/releases/tag/v2.8.3.65961e2">official nRF52840 release</a>. Restore your backup if needed.</p>
+    </details>
+  </form>
+  <footer><a href="source-c8d25ad.zip">Firmware source</a><a href="LICENSE.txt">GPLv3</a><a href="OFL.txt">Font license</a></footer>
+</main>
+</body>
+</html>
