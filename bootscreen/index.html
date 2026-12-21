@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Create 288 × 72 boot logos for Betaflight analog OSD. Pixel editing, SVG and PNG import, and validated BMP export.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
   <title>Betaflight OSD Boot Screen Editor</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="./editor.css?v=2">
-  <script type="module" src="./editor.mjs?v=2"></script>
+  <link rel="stylesheet" href="./editor.css?v=3">
+  <script type="module" src="./editor.mjs?v=3"></script>
 </head>
 <body>
   <a class="skip-link" href="#workspace">Skip to editor</a>
@@ -53,6 +53,7 @@
             <button type="button" data-tool="line" title="Draw a straight line (L)" aria-pressed="false">Line</button>
             <button type="button" data-tool="rectangle" title="Draw a rectangle (R)" aria-pressed="false">Rectangle</button>
             <button type="button" data-tool="eyedropper" title="Pick a color from the artwork (I)" aria-pressed="false">Eyedropper</button>
+            <button type="button" id="add-text" title="Add editable text (T)" aria-haspopup="dialog">Text</button>
           </div>
           <div class="paint-options">
             <div class="tool-list" role="group" aria-label="Paint color">
@@ -103,7 +104,7 @@
       <aside class="inspector" id="inspector" aria-label="Imported image controls" hidden>
         <section>
           <div class="section-title">
-            <h2>Imported layers</h2>
+            <h2>Layers</h2>
             <span id="layer-count" class="hint"></span>
           </div>
           <ol id="layers" aria-label="Imported layers, top first"></ol>
@@ -113,7 +114,7 @@
             <button type="button" id="layer-delete">Delete</button>
           </div>
           <button type="button" id="commit">Make layers editable</button>
-          <p class="hint commit-help">Optional. Use this to draw over imported images. You can export without it.</p>
+          <p class="hint commit-help">Optional. This turns text and images into pixels so you can paint over them.</p>
         </section>
       <section id="layer-settings" hidden>
         <h2>Selected layer</h2>
@@ -125,6 +126,7 @@
           <button type="button" data-tool="move" title="Drag the selected import (M)" aria-pressed="false" hidden disabled>Move layer</button>
           <button type="button" id="fit">Fit to canvas</button>
           <button type="button" id="edit-svg" hidden>Edit SVG markup</button>
+          <button type="button" id="edit-text" aria-haspopup="dialog" hidden>Edit text &amp; size</button>
         </div>
         <details>
           <summary>Position, size &amp; rotation</summary>
@@ -182,6 +184,32 @@
       <canvas id="svg-preview" width="480" height="120" aria-label="Rasterized SVG source preview"></canvas>
       <p id="svg-status" role="status" class="hint">Paste markup to preview it.</p>
       <button type="button" id="apply-svg" class="primary" disabled>Add SVG layer</button>
+    </div>
+  </dialog>
+  <dialog id="text-dialog" aria-labelledby="text-title">
+    <div class="panel-bar"><h2 id="text-title">Text layer</h2><button type="button" id="close-text">Close</button></div>
+    <div class="dialog-body">
+      <label class="field stacked">Text
+        <textarea id="text-value" rows="3" maxlength="180" spellcheck="false" placeholder="Type your boot logo text…"></textarea>
+      </label>
+      <div class="text-settings">
+        <label class="field stacked">Font <select id="text-font"></select></label>
+        <label class="field stacked">Color
+          <select id="text-ink"><option value="white">White</option><option value="black">Black</option></select>
+        </label>
+      </div>
+      <div class="text-size-control">
+        <label for="text-size-slider">Text size</label>
+        <input id="text-size-slider" type="range" min="4" max="144" value="18">
+        <input id="text-size" type="number" min="4" max="144" value="18" required aria-label="Text size in pixels">
+        <span aria-hidden="true">px</span>
+      </div>
+      <figure class="text-preview">
+        <figcaption>Boot logo preview</figcaption>
+        <canvas id="text-preview" width="288" height="72" aria-label="Text preview on the boot logo"></canvas>
+      </figure>
+      <p id="text-status" role="status" class="hint">Type text to preview it.</p>
+      <button type="button" id="apply-text" class="primary" disabled>Add text layer</button>
     </div>
   </dialog>
 </body>

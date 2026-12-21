@@ -1,9 +1,10 @@
-import { GREEN, WHITE, WIDTH, HEIGHT, encodeBmp, validateBmp } from './format.mjs';
+import { BLACK, GREEN, WHITE, WIDTH, HEIGHT, encodeBmp, validateBmp } from './format.mjs';
 import { EMPTY, History, blank, compose, draw, flood } from './pixels.mjs';
 import { crop, fit, makeLayer, rasterize } from './raster.mjs';
 import { loadFile, loadSvg } from './imports.mjs';
 import { renderGrid, renderPixels, renderSource } from './render.mjs?v=2';
 import { layerControls } from './layer-controls.mjs';
+import { createTextTool } from './text-tool.mjs';
 
 const $ = id => document.getElementById(id);
 const artwork = $('artwork');
@@ -23,7 +24,7 @@ const toolHelp = {
   line: 'Drag from the start of the line to the end.',
   rectangle: 'Drag between opposite corners.',
   eyedropper: 'Click a pixel to use its color.',
-  move: 'Drag on the canvas to move the selected image.',
+  move: 'Drag on the canvas to move the selected layer.',
 };
 const MAX_LAYERS = 12;
 let selectedId;
@@ -190,6 +191,7 @@ function sync() {
   $('layer-down').disabled = index < 1;
   if (layer) {
     $('edit-svg').hidden = !layer.source.svg;
+    $('edit-text').hidden = !layer.source.text;
     if (originalSource !== layer.source) {
       originalSource = layer.source;
       renderSource($('original'), layer.source);
@@ -455,24 +457,52 @@ function textControl(target) {
 }
 
 document.addEventListener('keydown', event => {
-  if (textControl(event.target) || $('svg-dialog').open) return;
+  if (textControl(event.target) || document.querySelector('dialog[open]')) return;
   const key = event.key.toLowerCase();
   if ((event.ctrlKey || event.metaKey) && !event.altKey && (key === 'z' || key === 'y')) {
     event.preventDefault();
     navigateHistory(key === 'y' || event.shiftKey ? 'redo' : 'undo');
-  } else if (!event.ctrlKey && !event.metaKey && !event.altKey && Object.hasOwn(toolKeys, key)) {
-    setTool(toolKeys[key]);
+  } else if (!event.ctrlKey && !event.metaKey && !event.altKey) {
+    if (key === 't' && !event.repeat) {
+      event.preventDefault();
+      openText(undefined, color === BLACK ? 'black' : 'white');
+    } else if (Object.hasOwn(toolKeys, key)) {
+      setTool(toolKeys[key]);
+    }
   }
 });
 
-function addSource(source, name) {
+function addLayer(draft) {
   if (history.current.layers.length >= MAX_LAYERS) throw new Error('Layer limit reached. Commit or delete a layer first.');
-  const layer = { ...makeLayer(source, name), id: nextId++ };
-  if (source.svg) layer.sampling = 'bilinear';
+  const layer = { ...draft, id: nextId++ };
   selectedId = layer.id;
   commit({ ...history.current, layers: [...history.current.layers, layer] });
   setTool('move');
 }
+
+function addSource(source, name) {
+  const draft = makeLayer(source, name);
+  if (source.svg) draft.sampling = 'bilinear';
+  addLayer(draft);
+}
+
+const openText = createTextTool({
+  preview(draft, existing) {
+    let state = history.current;
+    if (draft) {
+      const visibleDraft = draft.visible ? draft : { ...draft, visible: true };
+      state = existing ? withLayer(visibleDraft) : { ...state, layers: [...state.layers, visibleDraft] };
+    }
+    renderPixels($('text-preview'), outputPixels(state), true);
+  },
+  save(draft, existing) {
+    if (existing) updateLayer(draft);
+    else addLayer(draft);
+    status('Text ready. Drag to position it, or use Edit text & size to make changes.');
+  },
+});
+$('add-text').addEventListener('click', () => openText(undefined, color === BLACK ? 'black' : 'white'));
+$('edit-text').addEventListener('click', () => openText(selected()));
 
 function importFiles(files) {
   fileQueue = fileQueue.then(async () => {
@@ -557,7 +587,7 @@ function openSvg(text = '', layer) {
 }
 
 document.addEventListener('paste', event => {
-  if (!event.clipboardData || dialog.open) return;
+  if (!event.clipboardData || document.querySelector('dialog[open]')) return;
   const images = [...event.clipboardData.items]
     .filter(item => item.kind === 'file' && item.type.startsWith('image/'))
     .map(item => item.getAsFile()).filter(Boolean);

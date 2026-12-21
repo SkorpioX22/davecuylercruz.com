@@ -254,6 +254,55 @@ def test_small_viewport(browser):
     page.close()
 
 
+def test_text_tool(browser):
+    page = browser.new_page(viewport={"width": 1440, "height": 900})
+    page.goto(BASE)
+    page.get_by_role("button", name="Text", exact=True).click()
+    expect(page.locator("#apply-text")).to_be_disabled()
+    assert page.locator("#text-font option").count() == 18
+    assert page.locator("#text-font").evaluate("""async select => {
+      const faces = await Promise.all([...select.options].map(option =>
+        new FontFace(`Verify ${option.value}`, `url(./fonts/${option.value}.woff2)`).load()
+      ));
+      return faces.every(face => face.status === 'loaded');
+    }""")
+    page.locator("#text-font").select_option("press-start-2p")
+    page.locator("#text-value").fill("FPV\nREADY")
+    expect(page.locator("#apply-text")).to_be_enabled()
+    page.locator("#apply-text").click()
+    expect(page.locator("#layer-count")).to_have_text("1/12")
+    expect(page.get_by_role("button", name="Edit text & size")).to_be_visible()
+    page.get_by_text("Position, size & rotation", exact=True).click()
+    before = int(page.locator("#layer-width").input_value())
+    assert before > 0
+    page.get_by_role("button", name="Edit text & size").click()
+    expect(page.locator("#text-value")).to_have_value("FPV\nREADY")
+    page.locator("#text-size-slider").fill("36")
+    expect(page.locator("#text-size")).to_have_value("36")
+    expect(page.locator("#apply-text")).to_be_enabled()
+    page.locator("#apply-text").click()
+    assert int(page.locator("#layer-width").input_value()) > before
+    expect(page.locator("#layer-count")).to_have_text("1/12")
+    page.locator("#undo").click()
+    expect(page.locator("#layer-width")).to_have_value(str(before))
+    page.get_by_role("button", name="Edit text & size").click()
+    page.locator("#text-font").select_option("black-ops-one")
+    page.locator("#text-ink").select_option("black")
+    expect(page.locator("#apply-text")).to_be_enabled()
+    page.locator("#apply-text").click()
+    page.wait_for_function("""() => {
+      const ctx = document.querySelector('#output').getContext('2d');
+      const pixels = ctx.getImageData(0, 0, 288, 72).data;
+      return pixels.some((value, i) => i % 4 === 3 && value === 255
+        && pixels[i-1] === 0 && pixels[i-2] === 0 && pixels[i-3] === 0);
+    }""")
+    with page.expect_download() as download:
+        page.locator("#export").click()
+    bmp = Path(download.value.path()).read_bytes()
+    page.close()
+    return bmp
+
+
 def test_betaflight_loader(page, bmp):
     with urlopen(UPSTREAM, timeout=20) as response:
         typescript = response.read().decode()
@@ -335,10 +384,11 @@ if __name__ == "__main__":
         page = browser.new_page(viewport={"width": 1440, "height": 900})
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
-        bmp = test_editor(page)
+        test_editor(page)
         assert not errors, errors
         test_small_viewport(browser)
+        bmp = test_text_tool(browser)
         if os.environ.get("BOOTSCREEN_TEST_UPSTREAM"):
             test_betaflight_loader(page, bmp)
         browser.close()
-    print("Browser editing, SVG/PNG import, transparency, 320px layout and pixel-exact BMP passed.")
+    print("Browser editing, text resizing and export, SVG/PNG import, transparency, and 320px layout passed.")
