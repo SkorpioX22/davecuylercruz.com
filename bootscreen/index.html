@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Create 288 × 72 boot logos for Betaflight analog OSD. Pixel editing, SVG and PNG import, and validated BMP export.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+  <title>Betaflight OSD Boot Screen Editor</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="./editor.css">
+  <script type="module" src="./editor.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to editor</a>
+  <header class="masthead">
+    <div>
+      <a class="site-link" href="/fpv/">FPV</a>
+      <h1>Betaflight OSD Boot Screen Editor</h1>
+      <p>MAX7456 analog OSD <span class="separator">/</span> 288 × 72 px</p>
+    </div>
+    <button type="button" id="export" class="primary" disabled>Download BMP</button>
+  </header>
+  <noscript>Enable JavaScript to edit and export a boot logo in this browser.</noscript>
+  <main class="workbench" id="workspace">
+    <aside class="tools" aria-label="Pixel editing controls">
+      <section>
+        <h2>Tools</h2>
+        <div class="tool-list" role="group" aria-label="Drawing tool">
+          <button type="button" data-tool="pencil" aria-pressed="true">Pencil <kbd>B</kbd></button>
+          <button type="button" data-tool="eraser" aria-pressed="false">Eraser <kbd>E</kbd></button>
+          <button type="button" data-tool="eyedropper" aria-pressed="false">Eyedropper <kbd>I</kbd></button>
+          <button type="button" data-tool="fill" aria-pressed="false">Fill <kbd>F</kbd></button>
+          <button type="button" data-tool="line" aria-pressed="false">Line <kbd>L</kbd></button>
+          <button type="button" data-tool="rectangle" aria-pressed="false">Rectangle <kbd>R</kbd></button>
+          <button type="button" data-tool="move" aria-pressed="false" disabled>Move layer <kbd>M</kbd></button>
+        </div>
+        <label class="field">Brush size <input id="brush" type="number" min="1" max="24" value="1"></label>
+        <label class="check"><input id="solid" type="checkbox" disabled> Solid rectangle</label>
+      </section>
+      <section>
+        <h2>Palette</h2>
+        <div class="tool-list" role="group" aria-label="Paint color">
+          <button type="button" class="swatch" data-color="2" aria-pressed="true"><span class="white"></span> White</button>
+          <button type="button" class="swatch" data-color="0" aria-pressed="false"><span class="black"></span> Black</button>
+          <button type="button" class="swatch" data-color="1" aria-pressed="false"><span class="green"></span> Key green</button>
+        </div>
+        <label class="field stacked">Canvas background
+          <select id="background">
+            <option value="1">Key green</option>
+            <option value="0">Black</option>
+            <option value="2">White</option>
+          </select>
+        </label>
+        <button type="button" id="reset-background">Reset background</button>
+      </section>
+    </aside>
+
+    <div class="center">
+      <section class="editor-panel" aria-labelledby="artwork-title">
+        <div class="panel-bar">
+          <h2 id="artwork-title">Artwork</h2>
+          <div class="button-row">
+            <button type="button" id="undo" title="Ctrl+Z" disabled>Undo</button>
+            <button type="button" id="redo" title="Ctrl+Shift+Z" disabled>Redo</button>
+            <button type="button" id="clear" title="Clear artwork and imported layers; Undo restores both">Clear canvas</button>
+          </div>
+        </div>
+        <div class="viewport" id="viewport">
+          <div class="pixel-stage" id="stage">
+            <canvas id="artwork" width="288" height="72" tabindex="0" aria-label="Editable boot logo"
+              aria-describedby="canvas-help">Editable 288 × 72 boot logo.</canvas>
+            <canvas id="grid-overlay" width="288" height="72" aria-hidden="true"></canvas>
+          </div>
+        </div>
+        <div class="panel-bar canvas-footer">
+          <span id="position" aria-hidden="true">x — &nbsp; y —</span>
+          <div class="button-row">
+            <label class="check"><input id="grid" type="checkbox" checked> Grid</label>
+            <label class="inline">Zoom
+              <select id="zoom">
+                <option value="1">1×</option><option value="2">2×</option><option value="3">3×</option>
+                <option value="4">4×</option><option value="6">6×</option><option value="8">8×</option>
+              </select>
+            </label>
+          </div>
+        </div>
+      </section>
+      <p class="hint" id="canvas-help">Arrow keys move the cursor. Space paints or marks shape endpoints. Commit imports to paint over them.</p>
+
+      <section class="output" aria-labelledby="output-title">
+        <div class="panel-bar">
+          <h2 id="output-title">Final output</h2>
+          <label class="inline">View
+            <select id="preview-mode">
+              <option value="export">Exact BMP</option>
+              <option value="analog">Analog simulation</option>
+              <option value="transparent">Transparency</option>
+            </select>
+          </label>
+        </div>
+        <div class="output-frame" id="output-frame">
+          <canvas id="output" width="288" height="72" aria-label="Final boot logo preview"></canvas>
+        </div>
+        <div class="output-meta">
+          <p id="validation" role="status">Checking export…</p>
+          <p id="preview-description" class="hint">Exact file pixels. Key green becomes transparent on the OSD.</p>
+        </div>
+      </section>
+      <p class="hint installation">In the <a href="https://betaflight.com/docs/wiki/app/osd-tab#boot-logo">Betaflight OSD tab</a>, open Font Manager, select the BMP under Boot Logo, then choose Upload Font.</p>
+    </div>
+
+    <aside class="inspector" aria-label="Image import and layer controls">
+      <section>
+        <h2>Import</h2>
+        <div class="dropzone" id="dropzone">
+          <div class="button-row">
+            <button type="button" id="choose-files">Open image</button>
+            <button type="button" id="open-svg">Paste SVG</button>
+          </div>
+          <input id="files" type="file" accept="image/*,.svg,.bmp" multiple hidden>
+          <p class="hint">Drop an image here or paste from the clipboard.</p>
+        </div>
+      </section>
+      <section>
+        <div class="section-title">
+          <h2>Layers</h2>
+          <span id="layer-count" class="hint"></span>
+        </div>
+        <ol id="layers" aria-label="Imported layers, top first"></ol>
+        <p id="empty-layers" class="hint">Imported images appear above the pixel artwork.</p>
+        <div class="button-row layer-actions">
+          <button type="button" id="layer-up">Up</button>
+          <button type="button" id="layer-down">Down</button>
+          <button type="button" id="layer-delete">Delete</button>
+        </div>
+        <button type="button" id="commit">Commit visible layers</button>
+      </section>
+      <section id="layer-settings" hidden>
+        <h2>Selected layer</h2>
+        <div class="source-comparison">
+          <figure><canvas id="original" width="128" height="64" aria-label="Original source preview"></canvas><figcaption id="original-caption">Original</figcaption></figure>
+          <figure><canvas id="converted" width="288" height="72" aria-label="Converted selected layer"></canvas><figcaption>Converted layer</figcaption></figure>
+        </div>
+        <button type="button" id="edit-svg" hidden>Edit SVG markup</button>
+        <details open>
+          <summary>Transform</summary>
+          <div class="fields" id="transform"></div>
+          <div class="button-row"><button type="button" id="fit">Fit to canvas</button></div>
+        </details>
+        <details>
+          <summary>Crop source</summary>
+          <div class="fields" id="crop"></div>
+        </details>
+        <details open>
+          <summary>Conversion</summary>
+          <div class="fields" id="conversion"></div>
+        </details>
+        <details>
+          <summary>Adjustments</summary>
+          <div class="fields" id="adjustments"></div>
+        </details>
+      </section>
+    </aside>
+  </main>
+  <footer class="status-bar"><p id="message" role="status">Ready. Image processing stays in this browser.</p></footer>
+
+  <dialog id="svg-dialog" aria-labelledby="svg-title">
+    <div class="panel-bar"><h2 id="svg-title">SVG markup</h2><button type="button" id="close-svg">Close</button></div>
+    <div class="dialog-body">
+      <label class="field stacked">Markup
+        <textarea id="svg-text" rows="9" spellcheck="false" placeholder="&lt;svg viewBox=&quot;0 0 288 72&quot;&gt;…&lt;/svg&gt;"></textarea>
+      </label>
+      <p class="hint">Use self-contained SVG. External images, fonts and scripts do not load.</p>
+      <canvas id="svg-preview" width="288" height="100" aria-label="Rasterized SVG source preview"></canvas>
+      <p id="svg-status" role="status" class="hint">Paste markup to preview it.</p>
+      <button type="button" id="apply-svg" class="primary" disabled>Add SVG layer</button>
+    </div>
+  </dialog>
+</body>
+</html>
