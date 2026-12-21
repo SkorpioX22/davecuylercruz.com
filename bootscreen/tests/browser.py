@@ -70,7 +70,17 @@ def test_editor(page):
     page.goto(BASE)
     expect(page.locator("#validation")).to_contain_text("empty")
     artwork = page.locator("#artwork")
+    assert artwork.bounding_box()["width"] >= 864
+    assert page.locator("#output").bounding_box()["width"] == artwork.bounding_box()["width"]
+    assert artwork.evaluate("(c) => c.parentElement.clientWidth % c.width") == 0
+    expect(page.locator(".inspector")).to_be_hidden()
+    expect(page.locator("#preview-mode")).to_have_value("analog")
+    page.get_by_role("link", name="Preview & download").click()
+    expect(page.locator("#output")).to_be_in_viewport(ratio=1)
+    page.locator("#zoom").select_option("1")
     assert artwork.bounding_box()["width"] == 288
+    assert page.locator("#output").bounding_box()["width"] >= 864
+    page.locator("#preview-mode").select_option("export")
     assert pixel(page, 0, 0, "artwork") == GREEN
     page.locator("#zoom").select_option("3")
     assert artwork.bounding_box()["width"] == 864
@@ -85,6 +95,7 @@ def test_editor(page):
     page.get_by_role("button", name="Eraser").click()
     artwork.click(position={"x": 0, "y": 0})
     expect_pixel(page, 0, 0, GREEN)
+    page.get_by_text("Canvas background & keyboard help").click()
     page.locator("#background").select_option("0")
     expect_pixel(page, 0, 0, BLACK)
     page.get_by_role("button", name="Reset background").click()
@@ -125,6 +136,12 @@ def test_editor(page):
     page.locator("#svg-text").fill(SVG)
     expect(page.locator("#apply-svg")).to_be_enabled()
     page.locator("#apply-svg").click()
+    expect(page.locator(".inspector")).to_be_visible()
+    expect(page.locator("#layer-settings")).to_be_visible()
+    expect(page.get_by_role("button", name="Move layer")).to_have_attribute("aria-pressed", "true")
+    assert artwork.bounding_box()["width"] == 288
+    assert page.locator("#output").bounding_box()["width"] >= 576
+    page.get_by_text("Colors & transparency", exact=True).click()
     expect_pixel(page, 0, 0, WHITE)
     expect_pixel(page, 287, 71, GREEN)
     page.locator("#layer-antialias").uncheck()
@@ -140,6 +157,7 @@ def test_editor(page):
     expect_pixel(page, 0, 0, BLACK)
     page.get_by_role("checkbox", name="Show SVG markup").uncheck()
     expect_pixel(page, 0, 0, WHITE)
+    page.get_by_text("Position, size & rotation", exact=True).click()
     set_number(page, "x", 6)
     page.get_by_role("checkbox", name="Show white.svg").uncheck()
     page.get_by_role("checkbox", name="Show white.svg").check()
@@ -231,6 +249,8 @@ def test_small_viewport(browser):
     expect(page.locator("#validation")).to_contain_text("Valid BMP")
     assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
     assert page.locator("#artwork").bounding_box()["width"] == 288
+    assert page.locator("#output").bounding_box()["width"] == 288
+    assert page.get_by_role("button", name="Pencil").bounding_box()["y"] < page.locator("#artwork").bounding_box()["y"]
     page.close()
 
 

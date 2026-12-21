@@ -32,7 +32,7 @@ export function renderGrid(canvas, zoom, showGrid, cursor, anchor) {
   const ctx = canvas.getContext('2d');
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   if (showGrid && zoom >= 3) {
-    ctx.fillStyle = 'rgba(0,0,0,.22)';
+    ctx.fillStyle = 'rgba(0,0,0,.12)';
     for (let x = zoom; x < canvas.width; x += zoom) ctx.fillRect(x, 0, 1, canvas.height);
     for (let y = zoom; y < canvas.height; y += zoom) ctx.fillRect(0, y, canvas.width, 1);
   }

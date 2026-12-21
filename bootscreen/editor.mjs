@@ -2,18 +2,29 @@ import { GREEN, WHITE, WIDTH, HEIGHT, encodeBmp, validateBmp } from './format.mj
 import { EMPTY, History, blank, compose, draw, flood } from './pixels.mjs';
 import { crop, fit, makeLayer, rasterize } from './raster.mjs';
 import { loadFile, loadSvg } from './imports.mjs';
-import { renderGrid, renderPixels, renderSource } from './render.mjs';
+import { renderGrid, renderPixels, renderSource } from './render.mjs?v=2';
 import { layerControls } from './layer-controls.mjs';
 
 const $ = id => document.getElementById(id);
 const artwork = $('artwork');
 const viewport = $('viewport');
+const output = $('output');
+const outputFrame = $('output-frame');
 const grid = $('grid-overlay');
 const history = new History({ pixels: blank(), background: GREEN, layers: [] });
 const projected = new WeakMap();
 const toolButtons = [...document.querySelectorAll('[data-tool]')];
 const swatches = [...document.querySelectorAll('[data-color]')];
 const toolKeys = { b: 'pencil', e: 'eraser', i: 'eyedropper', f: 'fill', l: 'line', r: 'rectangle', m: 'move' };
+const toolHelp = {
+  pencil: 'Drag on the canvas to draw.',
+  eraser: 'Drag to erase painted pixels.',
+  fill: 'Click an area to fill it with the selected color.',
+  line: 'Drag from the start of the line to the end.',
+  rectangle: 'Drag between opposite corners.',
+  eyedropper: 'Click a pixel to use its color.',
+  move: 'Drag on the canvas to move the selected image.',
+};
 const MAX_LAYERS = 12;
 let selectedId;
 let nextId = 1;
@@ -22,7 +33,8 @@ let originalSource;
 let shownLayer;
 let tool = 'pencil';
 let color = WHITE;
-let zoom = 1;
+let zoom = 0;
+let previewZoom = 0;
 let gesture;
 let keyboardCursor;
 let keyboardAnchor;
@@ -69,11 +81,11 @@ function render() {
   renderPixels(artwork, pixels);
   renderGrid(grid, zoom, $('grid').checked, keyboardCursor, keyboardAnchor);
   const mode = $('preview-mode').value;
-  $('output-frame').dataset.mode = mode;
-  renderPixels($('output'), pixels, mode !== 'export');
+  outputFrame.dataset.mode = mode;
+  renderPixels(output, pixels, mode !== 'export');
   $('preview-description').textContent = {
     export: 'Exact file pixels. Key green becomes transparent on the OSD.',
-    analog: 'Simulated solid video feed. Key green reveals the feed.',
+    analog: 'The gray area represents your camera feed. Green pixels disappear on the OSD.',
     transparent: 'Key green is transparent; gray indicates uncovered pixels.',
   }[mode];
 
@@ -83,8 +95,8 @@ function render() {
     checkedExport(pixels);
     valid = true;
     message = pixels.every(pixel => pixel === GREEN)
-      ? 'Valid BMP · empty (all pixels transparent)'
-      : 'Valid BMP · 288 × 72 · RGB24 · 3-color palette';
+      ? 'Valid BMP · empty logo. Draw or import an image to show it here.'
+      : 'Ready to download · 288 × 72 · 24-bit BMP';
   } catch (error) {
     message = error.message;
   }
@@ -104,8 +116,11 @@ function setTool(value) {
   keyboardAnchor = undefined;
   artwork.dataset.tool = value;
   toolButtons.forEach(button => button.setAttribute('aria-pressed', button.dataset.tool === value));
+  $('tool-help').textContent = toolHelp[value];
   $('solid').disabled = value !== 'rectangle';
+  $('solid-option').hidden = $('solid').disabled;
   $('brush').disabled = !['pencil', 'eraser', 'line', 'rectangle'].includes(value);
+  $('brush-option').hidden = $('brush').disabled;
   refresh();
 }
 
@@ -160,11 +175,14 @@ function sync() {
   $('redo').disabled = !history.future.length;
   $('reset-background').disabled = background === GREEN;
   $('layer-count').textContent = `${layers.length}/${MAX_LAYERS}`;
-  $('empty-layers').hidden = Boolean(layers.length);
+  $('inspector').hidden = !layers.length;
+  $('layout').toggleAttribute('data-imports', layers.length > 0);
   $('layer-settings').hidden = !layer;
   $('layer-delete').disabled = !layer;
   $('commit').disabled = !layers.some(entry => entry.visible);
-  toolButtons.find(button => button.dataset.tool === 'move').disabled = !layer;
+  const moveButton = toolButtons.find(button => button.dataset.tool === 'move');
+  moveButton.disabled = !layer;
+  moveButton.hidden = !layer;
   if (!layer && tool === 'move') setTool('pencil');
 
   const index = layers.indexOf(layer);
@@ -267,7 +285,14 @@ $('commit').addEventListener('click', () => {
   status('Visible layers committed to pixel artwork.');
 });
 
+function fitZoom(container) {
+  const style = getComputedStyle(container);
+  const width = container.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+  return clamp(Math.floor(width / WIDTH), 1, 5);
+}
+
 function setZoom(value) {
+  if (value === zoom) return;
   zoom = value;
   artwork.style.width = `${WIDTH * zoom}px`;
   artwork.style.height = `${HEIGHT * zoom}px`;
@@ -277,7 +302,17 @@ function setZoom(value) {
   refresh();
 }
 
-$('zoom').addEventListener('change', event => setZoom(Number(event.target.value)));
+function resizeCanvases() {
+  const setting = $('zoom').value;
+  setZoom(setting === 'fit' ? fitZoom(viewport) : Number(setting));
+  const value = fitZoom(outputFrame);
+  if (value === previewZoom) return;
+  previewZoom = value;
+  output.style.width = `${WIDTH * value}px`;
+  output.style.height = `${HEIGHT * value}px`;
+}
+
+$('zoom').addEventListener('change', resizeCanvases);
 $('grid').addEventListener('change', refresh);
 $('preview-mode').addEventListener('change', refresh);
 
@@ -436,6 +471,7 @@ function addSource(source, name) {
   if (source.svg) layer.sampling = 'bilinear';
   selectedId = layer.id;
   commit({ ...history.current, layers: [...history.current.layers, layer] });
+  setTool('move');
 }
 
 function importFiles(files) {
@@ -449,7 +485,7 @@ function importFiles(files) {
         failures.push(`${file.name || 'Clipboard image'}: ${error.message}`);
       }
     }
-    status(failures.length ? failures.join(' / ') : `Imported ${files.length} ${files.length === 1 ? 'image' : 'images'}.`, Boolean(failures.length));
+    status(failures.length ? failures.join(' / ') : 'Image ready. Drag on the canvas to position it.', Boolean(failures.length));
   });
 }
 
@@ -558,7 +594,7 @@ $('apply-svg').addEventListener('click', () => {
       addSource(svgSource, 'SVG markup');
     }
     dialog.close();
-    status('SVG layer ready. Adjust it in the layer inspector.');
+    status('SVG ready. Use Move layer to position it on the canvas.');
   } catch (error) {
     $('svg-status').classList.add('error');
     $('svg-status').textContent = error.message;
@@ -581,5 +617,9 @@ $('export').addEventListener('click', () => {
   }
 });
 
-setZoom(1);
+setTool('pencil');
 sync();
+resizeCanvases();
+const canvasResize = new ResizeObserver(resizeCanvases);
+canvasResize.observe(viewport);
+canvasResize.observe(outputFrame);
