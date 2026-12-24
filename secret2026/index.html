@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <title>your little 2026 recap</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" as="font" href="dm-sans.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="gift.css">
+  <script src="gift.js" defer></script>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <path id="star" d="M0-40Q2-3 24 0Q2 3 0 40Q-2 3-24 0Q-2-3 0-40" fill="currentColor"/>
+      <g id="orbit" fill="none" stroke="currentColor">
+        <ellipse rx="422" ry="116" transform="rotate(-16)"/>
+        <ellipse rx="413" ry="122" transform="rotate(-19)" opacity=".45"/>
+        <g transform="translate(365 -159)" stroke="none">
+          <use href="#star"/>
+          <use href="#star" transform="rotate(45) scale(.5)"/>
+        </g>
+        <use href="#star" transform="translate(-375 151) scale(.62)"/>
+        <circle cx="-310" cy="10" r="5" fill="currentColor"/>
+      </g>
+      <g id="heart" stroke="currentColor" fill="none" stroke-width="1.5">
+        <path d="M0 15C-5 10-18 2-16-7C-14-16-4-16 0-9C4-16 14-16 16-7C18 2 5 10 0 15Z"/>
+      </g>
+    </defs>
+  </svg>
+  <main>
+    <button id="sound" aria-label="sound effects" aria-pressed="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 9h4l5-4v14l-5-4H3z"/>
+        <path class="on" d="M15 9q3 3 0 6m3-9q6 6 0 12"/>
+        <path class="off" d="m16 10 5 5m0-5-5 5"/>
+      </svg>
+    </button>
+    <section id="welcome" class="active" tabindex="-1">
+      <div class="frame"></div>
+      <div class="invitation">
+        <h1>your little
+          <span class="year">
+            <svg viewBox="-455 -210 910 420" aria-hidden="true"><use href="#orbit"/></svg>
+            <b>2</b><b>0</b><b>2</b><b>6</b>
+          </span>
+          <em>recap</em>
+        </h1>
+        <p>made just for you.</p>
+        <button class="action" id="start">
+          <svg viewBox="0 0 28 22" aria-hidden="true"><rect x="1" y="2" width="26" height="18" rx="2"/><path d="m2 4 12 9 12-9M2 19l9-8m6 0 9 8"/></svg>
+          open your gift
+        </button>
+      </div>
+    </section>
+    <section id="space" tabindex="-1" hidden>
+      <div class="sky" aria-hidden="true"></div>
+      <div class="comet" aria-hidden="true"></div>
+      <div class="planet"></div>
+      <h2>i will always love you to:
+        <span>voyager 1</span>
+        <em>and back</em>
+        <em>and beyond</em>
+      </h2>
+      <button class="next" id="beyond">and then?</button>
+    </section>
+    <section id="distance" tabindex="-1" hidden>
+      <div class="rail" tabindex="0" role="region" aria-label="scroll right through one very long smile">
+        <div class="smile" aria-hidden="true"></div>
+      </div>
+      <div class="meter"><i></i></div>
+      <div class="prompt">
+        <p>scroll right <span aria-hidden="true">⟶</span></p>
+        <button class="next" id="done" hidden>one more thing</button>
+      </div>
+    </section>
+    <section id="quiz" tabindex="-1" hidden>
+      <div>
+        <p>one important question...</p>
+        <h2>what do i call you<br><em>the most?</em></h2>
+        <div class="answers">
+          <button>bea</button><button>my love</button>
+          <button>sunshine</button><button>mommy</button>
+        </div>
+        <p role="status"></p>
+      </div>
+    </section>
+    <section id="memories" tabindex="-1" hidden>
+      <h2>my favourite pictures<br>of us together &lt;3</h2>
+      <button class="envelope" aria-label="open the photo envelope" aria-expanded="false">
+        <span class="flap"></span>
+        <span class="peek"></span>
+        <span class="fold"></span>
+        <svg viewBox="-24 -24 48 48" aria-hidden="true"><use href="#heart"/></svg>
+      </button>
+      <p class="hint">tap to open</p>
+      <div class="album" hidden>
+        <div class="prints" tabindex="0" role="group" aria-label="photos of us"></div>
+        <div class="browse">
+          <button id="prev" aria-label="previous picture">←</button>
+          <output aria-live="polite"></output>
+          <button id="next" aria-label="next picture">→</button>
+        </div>
+        <button class="next" id="gift" hidden>your christmas card</button>
+      </div>
+    </section>
+    <section id="finale" tabindex="-1" hidden>
+      <div class="book">
+        <div class="page pocket" inert>
+          <button class="wrapper" aria-label="unwrap your cards" aria-expanded="false">
+            <span>four things<br>i love<br>about you</span>
+            <strong>tear here</strong>
+          </button>
+          <div class="traits" hidden>
+            <button class="trait rose"><svg viewBox="-24 -24 48 48"><use href="#heart"/></svg>loving</button>
+            <button class="trait sage"><svg viewBox="-24 -24 48 48"><path d="M0 18V2M0 12Q-15 13-16 1Q-6 0 0 12M0 15Q14 15 16 3Q4 4 0 15M0 2Q-12 2-10-15L-4-10L0-18L4-10L10-15Q12 2 0 2Z"/></svg>caring</button>
+            <button class="trait garnet"><svg viewBox="-24 -24 48 48"><path d="M-13 9L-18-10L-7-2L0-15L7-2L18-10L13 9ZM-12 14H12"/><use href="#star" transform="translate(0 2) scale(.09)"/></svg>dominant</button>
+            <button class="trait honey"><svg viewBox="-24 -24 48 48"><path d="M-9 10C-26 1-16-15 0-15C24-15 23 13 0 12L-12 17ZM-9-4H9M-9 2H4"/></svg>yapper</button>
+          </div>
+        </div>
+        <div class="hinge">
+          <button class="page cover" aria-label="open your card" aria-expanded="false">
+            <svg viewBox="-455 -300 910 600" aria-hidden="true">
+              <use href="#orbit"/>
+              <use href="#heart" transform="scale(7)"/>
+              <use href="#star" transform="translate(0 -215)"/>
+              <use href="#star" transform="translate(0 215)"/>
+            </svg>
+            <em>for bea</em>
+            <span>2026</span>
+          </button>
+          <div class="page letter" aria-hidden="true">
+            <em>merry<br>christmas,<br>my love.</em>
+            <!-- Add a short personal message here. -->
+            <svg viewBox="-24 -24 48 48"><use href="#heart"/></svg>
+          </div>
+        </div>
+      </div>
+      <p class="hint">tap to open</p>
+      <button class="next" id="again" hidden>play again</button>
+      <dialog class="closeup"><button aria-label="close trait card">×</button></dialog>
+    </section>
+  </main>
+</body>
+</html>
